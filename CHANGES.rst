@@ -1,3 +1,14 @@
+26.1.0 (December 1, 2026)
+=========================
+New feature release in the 26.1.x series.
+
+This release adds motion visualization functions and drops support for Python 3.10.
+
+* ENH: Add motion visualization functions (#225)
+* FIX: Use ``cuts_from_bbox`` if cuts are not defined (#249)
+* MNT: Drop Python 3.10 and add 3.15 to supported versions (#285)
+
+
 26.0.0 (September 2, 2026)
 =========================
 New feature release in the 26.0.x series.
