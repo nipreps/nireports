@@ -234,3 +234,86 @@ module = [
   "IPython.*",
 ]
 ignore_missing_imports = true
+
+[tool.tox]
+requires = ["tox>=4.42", "tox-uv>=1.37.10"]  # 4.42: factor conditions; tox-uv: the version checked
+env_list = ["dev", "min", "py314", "typecheck"]
+# One per supported minor plus the next; run with `tox run -m pre`
+labels = { pre = ["py313-pre", "py314-pre", "py315-pre"] }
+
+[tool.tox.env_run_base]
+description = "Pytest with coverage"
+runner = { replace = "if", condition = "factor.pre", then = "uv-venv-runner", else = "uv-venv-lock-runner" }
+dependency_groups = ["test"]
+pass_env = [
+    "TEMPLATEFLOW_HOME",
+    # Freesurfer variables searched for
+    "FREESURFER_HOME",
+    "SUBJECTS_DIR",
+    "FS_LICENSE",
+    # CI variables
+    "TEST_DATA_HOME",
+    "TEST_OUTPUT_DIR",
+    "TEST_WORK_DIR",
+    # CircleCI-specific
+    "CIRCLE_NPROCS",
+    "SAVE_CIRCLE_ARTIFACTS",
+    # getpass.getuser() sources for Windows
+    "LOGNAME",
+    "USER",
+    "LNAME",
+    "USERNAME",
+    # Pass user color preferences through
+    "PY_COLORS",
+    "FORCE_COLOR",
+    "NO_COLOR",
+    "CLICOLOR",
+    "CLICOLOR_FORCE",
+]
+pip_pre = { replace = "if", condition = "factor.pre", then = true, else = false }
+commands_pre = [["python", "scripts/fetch_templates.py"]]
+commands = [
+    [
+        "pytest",
+        "--durations=20",
+        "--durations-min=1.0",
+        "--cov-report",
+        "term-missing",
+        { replace = "posargs", default = ["-n", "auto"], extend = true },
+    ],
+]
+
+[tool.tox.env_run_base.set_env]
+NO_ET = "1"
+UV_INDEX = { replace = "if", condition = "factor.pre", then = "https://pypi.anaconda.org/scientific-python-nightly-wheels/simple", else = "{env:UV_INDEX:}" }
+UV_INDEX_STRATEGY = { replace = "if", condition = "factor.pre", then = "unsafe-best-match", else = "{env:UV_INDEX_STRATEGY:first-index}" }  # uv rejects ""
+
+[tool.tox.env.dev]
+base_python = ["py315"]  # newest minor
+
+[tool.tox.env.min]
+runner = "uv-venv-runner"
+base_python = ["py313"]  # oldest supported minor
+uv_resolution = "lowest-direct"
+# Floors the runtime dependencies; add a ref per extra the env installs
+deps = [{ replace = "ref", of = ["project", "dependencies"], extend = true }]
+
+[tool.tox.env.py313-pre]
+
+[tool.tox.env.py314-pre]
+
+[tool.tox.env.py315-pre]
+
+[tool.tox.env.docs]
+description = "Build the documentation"
+base_python = ["py315"]
+dependency_groups = ["doc"]
+commands_pre = []
+commands = [["sphinx-build", "-W", "docs", "docs/_build/html"]]
+
+[tool.tox.env.typecheck]
+description = "Run mypy type checking"
+base_python = ["py315"]
+dependency_groups = ["types"]
+commands_pre = []
+commands = [["mypy", "nireports"]]
