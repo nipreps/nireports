@@ -51,11 +51,6 @@ doc = [
     "sphinxcontrib-napoleon",
 ]
 
-dev = [
-    "ruff",
-    "pre-commit",
-]
-
 test = [
     "coverage[toml] >=7.10",
     "packaging >= 25.0",
@@ -77,7 +72,16 @@ types = [
 # Aliases
 docs = ["nireports[doc]"]
 tests = ["nireports[test]"]
-all = ["nireports[doc,dev,test]"]
+all = ["nireports[doc,test]"]
+
+# Development-only tooling, not published to PyPI (PEP 735).
+# Install with `uv sync --group dev` (uv includes the `dev` group by default)
+# or `pip install --group dev` (pip >= 25.1).
+[dependency-groups]
+dev = [
+    "ruff",
+    "pre-commit",
+]
 
 #
 # Hatch configurations
