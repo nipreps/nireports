@@ -467,9 +467,12 @@ def nii_to_carpetplot_data(
         Boolean or segmentation mask of DW imaging data
     segment_labels : :obj:`dict`, optional
         Dictionary of segment labels
-        e.g. {'Cerebral_White_Matter': [2, 41],
-              'Cerebral_Cortex': [3, 42],
-              'Ventricle': [4, 14, 15, 43, 72]}
+
+        .. code-block:: python
+
+            {'Cerebral_White_Matter': [2, 41],
+             'Cerebral_Cortex': [3, 42],
+             'Ventricle': [4, 14, 15, 43, 72]}
 
     Returns
     ---------
@@ -543,9 +546,12 @@ def get_segments(segment_mask, segment_labels):
         Segmentation mask of DW imaging data
     segment_labels : :obj:`dict`
         Dictionary of segment labels
-        e.g. {'Cerebral_White_Matter': [2, 41],
-              'Cerebral_Cortex': [3, 42],
-              'Ventricle': [4, 14, 15, 43, 72]}
+
+        .. code-block:: python
+
+            {'Cerebral_White_Matter': [2, 41],
+             'Cerebral_Cortex': [3, 42],
+             'Ventricle': [4, 14, 15, 43, 72]}
 
     Returns
     ---------
