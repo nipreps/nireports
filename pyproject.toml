@@ -112,7 +112,6 @@ version-file = "nireports/_version.py"
 
 [tool.ruff]
 line-length = 99
-target-version = "py39"
 exclude = [
   ".eggs",
   ".git",
@@ -154,6 +153,7 @@ extend-select = [
 ]
 ignore = [
   "B019",
+  "B905",
   "SIM108",
   "PLC0415",
   "PLW2901",
@@ -167,7 +167,6 @@ inline-quotes = "double"
 [tool.ruff.lint.extend-per-file-ignores]
 "*/__init__.py" = ["F401"]
 "docs/conf.py" = ["E265"]
-"/^\\s*\\.\\. _.*?: http/" = ["E501"]
 "nireports/_vendored/svgutils/*.py" = ["EXE001"]
 
 [tool.ruff.format]
