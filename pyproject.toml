@@ -166,7 +166,6 @@ inline-quotes = "double"
 [tool.ruff.lint.extend-per-file-ignores]
 "*/__init__.py" = ["F401"]
 "docs/conf.py" = ["E265"]
-"/^\\s*\\.\\. _.*?: http/" = ["E501"]
 "nireports/_vendored/svgutils/*.py" = ["EXE001"]
 
 [tool.ruff.format]
