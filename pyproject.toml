@@ -153,6 +153,7 @@ extend-select = [
 ]
 ignore = [
   "B019",
+  "B905",
   "SIM108",
   "PLC0415",
   "PLW2901",
