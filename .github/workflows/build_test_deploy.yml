@@ -43,6 +43,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: hynek/build-and-inspect-python-package@67230f7b8410ae0052b39c1efc89d89fff43ff10 # v3.0.2
         with:
           attest-build-provenance-github: ${{ github.event_name != 'pull_request' }}
@@ -82,6 +83,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install the latest version of uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Set up Python ${{ matrix.python-version }}
@@ -93,12 +96,6 @@ jobs:
       - name: Display Python version
         run: python -c "import sys; print(sys.version)"
 
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: /var/lib/apt
-          key: apt-cache-v0
-          restore-keys: |
-            apt-cache-v0
       - name: Install tex
         if: ${{ matrix.latex }}
         run: |
@@ -113,8 +110,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
+          package-manager-cache: false
       - name: Install webp and svgo
-        run: |
+        # svgo is a test-only optional compressor and is never shipped
+        run: |  # zizmor: ignore[adhoc-packages]
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends webp
           npm install -g svgo
@@ -183,6 +182,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install the latest version of uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install tox
