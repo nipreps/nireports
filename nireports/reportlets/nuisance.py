@@ -24,6 +24,8 @@
 # other NiPreps projects licensed under the Apache-2.0 terms.
 """Plotting distributions."""
 
+from __future__ import annotations
+
 import math
 import operator
 import os.path as op
