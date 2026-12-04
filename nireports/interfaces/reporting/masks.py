@@ -169,7 +169,7 @@ class TCompCorRPT(nrb.SegmentationRC, confounds.TCompCor):
         high_variance_masks = self.aggregate_outputs(runtime=runtime).high_variance_masks
 
         if isinstance(high_variance_masks, list):
-            raise ValueError(
+            raise TypeError(
                 "TCompCorRPT only supports a single output high variance mask. "
                 f"A list {high_variance_masks} was found."
             )

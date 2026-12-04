@@ -51,7 +51,7 @@ data_dir_canary, needs_data_dir = create_canary(
 
 def _run_interface_mock(objekt, runtime):
     runtime.returncode = 0
-    runtime.endTime = dt.isoformat(dt.utcnow())
+    runtime.endTime = dt.isoformat(dt.now(tz=dt.timezone.utc))
 
     objekt._out_report = str(Path(objekt.inputs.out_report).absolute())
     objekt._post_run_hook(runtime)
