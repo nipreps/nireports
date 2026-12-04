@@ -308,9 +308,11 @@ class Reportlet:
                 if not meta_reportlet:
                     self.components.append(
                         (
-                            '<p class="alert alert-success" role="alert">'
-                            f'Could not find metadata for reportlet "{meta_id}"'
-                            "</p>",
+                            (
+                                '<p class="alert alert-success" role="alert">'
+                                f'Could not find metadata for reportlet "{meta_id}"'
+                                "</p>"
+                            ),
                             "",
                         )
                     )
@@ -354,9 +356,11 @@ class Reportlet:
                     )
                 else:
                     contents = [
-                        '<p class="alert alert-danger" role="alert">'
-                        f"One or more execution steps failed ({len(errors)}). "
-                        "Error details are attached below.</p>",
+                        (
+                            '<p class="alert alert-danger" role="alert">'
+                            f"One or more execution steps failed ({len(errors)}). "
+                            "Error details are attached below.</p>"
+                        ),
                     ]
                     for error in errors:
                         contents.append(
@@ -437,8 +441,7 @@ class Reportlet:
                     desc_text = None
                     self.components.append(
                         (
-                            '<p class="alert alert-danger" role="alert">'
-                            "Failed to generate the boilerplate</p>",
+                            '<p class="alert alert-danger" role="alert">Failed to generate the boilerplate</p>',
                             desc_text,
                         )
                     )
