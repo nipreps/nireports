@@ -112,7 +112,6 @@ version-file = "nireports/_version.py"
 
 [tool.ruff]
 line-length = 99
-target-version = "py39"
 exclude = [
   ".eggs",
   ".git",
