@@ -218,7 +218,7 @@ exclude_lines = [
 ]
 
 [tool.codespell]
-skip = "*/data/*,*/docs/_build/*"
+skip = "*/data/*,*/docs/_build/*,uv.lock,*.svg,*.ipynb"
 ignore-words-list = "objekt"
 
 [tool.check-wheel-contents]
