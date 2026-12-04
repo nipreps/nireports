@@ -1137,32 +1137,12 @@ dependencies = [
     { name = "templateflow" },
 ]
 
-[package.optional-dependencies]
-all = [
-    { name = "coverage", extra = ["toml"] },
-    { name = "furo" },
-    { name = "packaging" },
-    { name = "pydot" },
-    { name = "pydotplus" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "pytest-env" },
-    { name = "pytest-xdist" },
-    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "sphinxcontrib-apidoc" },
-    { name = "sphinxcontrib-napoleon" },
+[package.dev-dependencies]
+dev = [
+    { name = "pre-commit" },
+    { name = "ruff" },
 ]
 doc = [
-    { name = "furo" },
-    { name = "pydot" },
-    { name = "pydotplus" },
-    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "sphinxcontrib-apidoc" },
-    { name = "sphinxcontrib-napoleon" },
-]
-docs = [
     { name = "furo" },
     { name = "pydot" },
     { name = "pydotplus" },
@@ -1181,16 +1161,6 @@ test = [
     { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-tests = [
-    { name = "coverage", extra = ["toml"] },
-    { name = "packaging" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "pytest-env" },
-    { name = "pytest-xdist" },
-    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-]
 types = [
     { name = "lxml-stubs" },
     { name = "pandas-stubs" },
@@ -1200,78 +1170,51 @@ types = [
     { name = "types-pyyaml" },
 ]
 
-[package.dev-dependencies]
-dev = [
-    { name = "pre-commit" },
-    { name = "ruff" },
-]
-
 [package.metadata]
 requires-dist = [
     { name = "acres", specifier = ">=0.2" },
-    { name = "coverage", extras = ["toml"], marker = "extra == 'all'", specifier = ">=7.10" },
-    { name = "coverage", extras = ["toml"], marker = "extra == 'test'", specifier = ">=7.10" },
-    { name = "coverage", extras = ["toml"], marker = "extra == 'tests'", specifier = ">=7.10" },
-    { name = "furo", marker = "extra == 'all'" },
-    { name = "furo", marker = "extra == 'doc'" },
-    { name = "furo", marker = "extra == 'docs'" },
     { name = "lxml", specifier = ">=4.7" },
-    { name = "lxml-stubs", marker = "extra == 'types'" },
     { name = "matplotlib", specifier = ">=3.6" },
     { name = "nibabel", specifier = ">=5.0" },
     { name = "nilearn", specifier = ">=0.10.1" },
     { name = "nipype", specifier = ">=1.8.5" },
     { name = "numpy", specifier = ">=1.24" },
-    { name = "packaging", marker = "extra == 'all'", specifier = ">=25.0" },
-    { name = "packaging", marker = "extra == 'test'", specifier = ">=25.0" },
-    { name = "packaging", marker = "extra == 'tests'", specifier = ">=25.0" },
     { name = "pandas", specifier = ">=1.5" },
-    { name = "pandas-stubs", marker = "extra == 'types'" },
     { name = "pybids", specifier = ">=0.15.1" },
-    { name = "pydot", marker = "extra == 'all'", specifier = ">=1.2.3" },
-    { name = "pydot", marker = "extra == 'doc'", specifier = ">=1.2.3" },
-    { name = "pydot", marker = "extra == 'docs'", specifier = ">=1.2.3" },
-    { name = "pydotplus", marker = "extra == 'all'" },
-    { name = "pydotplus", marker = "extra == 'doc'" },
-    { name = "pydotplus", marker = "extra == 'docs'" },
-    { name = "pytest", marker = "extra == 'all'", specifier = ">=8.4" },
-    { name = "pytest", marker = "extra == 'test'", specifier = ">=8.4" },
-    { name = "pytest", marker = "extra == 'tests'", specifier = ">=8.4" },
-    { name = "pytest", marker = "extra == 'types'" },
-    { name = "pytest-cov", marker = "extra == 'all'", specifier = ">=6.2" },
-    { name = "pytest-cov", marker = "extra == 'test'", specifier = ">=6.2" },
-    { name = "pytest-cov", marker = "extra == 'tests'", specifier = ">=6.2" },
-    { name = "pytest-env", marker = "extra == 'all'", specifier = ">=1.1" },
-    { name = "pytest-env", marker = "extra == 'test'", specifier = ">=1.1" },
-    { name = "pytest-env", marker = "extra == 'tests'", specifier = ">=1.1" },
-    { name = "pytest-xdist", marker = "extra == 'all'", specifier = ">=3.7" },
-    { name = "pytest-xdist", marker = "extra == 'test'", specifier = ">=3.7" },
-    { name = "pytest-xdist", marker = "extra == 'tests'", specifier = ">=3.7" },
     { name = "pyyaml", specifier = ">=6.0" },
-    { name = "scipy-stubs", marker = "extra == 'types'" },
     { name = "seaborn", specifier = ">=0.13" },
-    { name = "sphinx", marker = "extra == 'all'" },
-    { name = "sphinx", marker = "extra == 'all'", specifier = ">=8.0" },
-    { name = "sphinx", marker = "extra == 'doc'" },
-    { name = "sphinx", marker = "extra == 'docs'" },
-    { name = "sphinx", marker = "extra == 'test'", specifier = ">=8.0" },
-    { name = "sphinx", marker = "extra == 'tests'", specifier = ">=8.0" },
-    { name = "sphinxcontrib-apidoc", marker = "extra == 'all'" },
-    { name = "sphinxcontrib-apidoc", marker = "extra == 'doc'" },
-    { name = "sphinxcontrib-apidoc", marker = "extra == 'docs'" },
-    { name = "sphinxcontrib-napoleon", marker = "extra == 'all'" },
-    { name = "sphinxcontrib-napoleon", marker = "extra == 'doc'" },
-    { name = "sphinxcontrib-napoleon", marker = "extra == 'docs'" },
     { name = "templateflow", specifier = ">=23.1" },
-    { name = "types-jinja2", marker = "extra == 'types'" },
-    { name = "types-pyyaml", marker = "extra == 'types'" },
 ]
-provides-extras = ["all", "doc", "docs", "test", "tests", "types"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "pre-commit" },
     { name = "ruff" },
+]
+doc = [
+    { name = "furo" },
+    { name = "pydot", specifier = ">=1.2.3" },
+    { name = "pydotplus" },
+    { name = "sphinx" },
+    { name = "sphinxcontrib-apidoc" },
+    { name = "sphinxcontrib-napoleon" },
+]
+test = [
+    { name = "coverage", extras = ["toml"], specifier = ">=7.10" },
+    { name = "packaging", specifier = ">=25.0" },
+    { name = "pytest", specifier = ">=8.4" },
+    { name = "pytest-cov", specifier = ">=6.2" },
+    { name = "pytest-env", specifier = ">=1.1" },
+    { name = "pytest-xdist", specifier = ">=3.7" },
+    { name = "sphinx", specifier = ">=8.0" },
+]
+types = [
+    { name = "lxml-stubs" },
+    { name = "pandas-stubs" },
+    { name = "pytest" },
+    { name = "scipy-stubs" },
+    { name = "types-jinja2" },
+    { name = "types-pyyaml" },
 ]
 
 [[package]]

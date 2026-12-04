@@ -19,7 +19,8 @@ jobs:
 
       - run:
           name: Install package
-          command: pip install .[test]
+          # Test dependencies live in the PEP 735 `test` dependency group
+          command: pip install --group test .
 
       - run:
           name: Install git-annex and datalad
