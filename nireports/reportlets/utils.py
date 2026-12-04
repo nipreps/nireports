@@ -119,7 +119,7 @@ def svg_compress(image: str, compress: bool | L["auto"] = "auto") -> str:
             from errno import ENOENT
 
             if compress is True and e.errno == ENOENT:
-                raise e
+                raise
         else:
             image = pout.decode("utf-8")
 
