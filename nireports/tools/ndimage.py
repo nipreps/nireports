@@ -74,7 +74,7 @@ def load_api[ImgT: nb.filebasedimages.FileBasedImage](
 def _get_values_inside_a_mask(
     main_file: str | os.PathLike[str],
     mask_file: str | os.PathLike[str],
-) -> npt.NDArray[np.floating]:
+) -> npt.NDArray[np.inexact]:
     main_nii = load_api(main_file, SpatialImage)
     main_data = main_nii.get_fdata()
     nan_mask = np.logical_not(np.isnan(main_data))
