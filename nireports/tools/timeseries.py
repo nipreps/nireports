@@ -84,7 +84,7 @@ def cifti_timeseries(
         label = labels.get(bm.brain_structure, "Other")
         seg[label] += list(range(bm.index_offset, bm.index_offset + bm.index_count))
 
-    return dataset.get_fdata(dtype=np.float32).T, seg
+    return np.asanyarray(dataset.dataobj, np.float32).T, seg
 
 
 def nifti_timeseries(
@@ -96,7 +96,7 @@ def nifti_timeseries(
 ) -> tuple[npt.NDArray[np.float32], dict[str, list[int]] | None]:
     """Extract timeseries from NIfTI1/2 datasets."""
     dataset = load_api(dataset, nb.Nifti1Image) if isinstance(dataset, str) else dataset
-    data: npt.NDArray[np.float32] = dataset.get_fdata(dtype="float32").reshape(
+    data: npt.NDArray[np.float32] = np.asanyarray(dataset.dataobj, np.float32).reshape(
         (-1, dataset.shape[-1])
     )
 
