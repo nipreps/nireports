@@ -54,8 +54,6 @@ from nireports.tools.ndimage import load_api
 
 SVGNS = "http://www.w3.org/2000/svg"
 
-G = ty.TypeVar("G", bound=np.generic)
-
 
 class DisplayObject(ty.Protocol):
     frame_axes: mpl.axes.Axes
@@ -264,7 +262,7 @@ def extract_svg(
     return image_svg[start_idx:end_idx]
 
 
-def _bbox(img_data: npt.NDArray[G], bbox_data: npt.NDArray) -> npt.NDArray[G]:
+def _bbox[G: np.generic](img_data: npt.NDArray[G], bbox_data: npt.NDArray) -> npt.NDArray[G]:
     """Calculate the bounding box of a binary segmentation."""
     B = np.argwhere(bbox_data)
     (ystart, xstart, zstart), (ystop, xstop, zstop) = B.min(0), B.max(0) + 1

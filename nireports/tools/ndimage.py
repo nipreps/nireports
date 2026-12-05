@@ -30,16 +30,13 @@
 from __future__ import annotations
 
 import os
-import typing as ty
 
 import nibabel as nb
 import numpy as np
 import numpy.typing as npt
 from nibabel.spatialimages import SpatialImage
 
-ImgT = ty.TypeVar("ImgT", bound=nb.filebasedimages.FileBasedImage)
-SpatImgT = ty.TypeVar("SpatImgT", bound=SpatialImage)
-Mat = npt.NDArray[np.float64]
+type Mat = npt.NDArray[np.float64]
 
 
 def rotation2canonical(img: SpatialImage) -> Mat | None:
@@ -54,7 +51,7 @@ def rotation2canonical(img: SpatialImage) -> Mat | None:
     return r
 
 
-def rotate_affine(img: SpatImgT, rot: Mat | None = None) -> SpatImgT:
+def rotate_affine[SpatImgT: SpatialImage](img: SpatImgT, rot: Mat | None = None) -> SpatImgT:
     """Rewrite the affine of a spatial image."""
     if rot is None:
         return img
@@ -65,7 +62,9 @@ def rotate_affine(img: SpatImgT, rot: Mat | None = None) -> SpatImgT:
     return img.__class__(img.dataobj, affine, img.header)
 
 
-def load_api(path: str | os.PathLike[str], api: type[ImgT]) -> ImgT:
+def load_api[ImgT: nb.filebasedimages.FileBasedImage](
+    path: str | os.PathLike[str], api: type[ImgT]
+) -> ImgT:
     img = nb.load(path)
     if not isinstance(img, api):
         raise TypeError(f"File {path} does not implement {api} interface")
