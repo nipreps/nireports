@@ -48,7 +48,7 @@ def plot_dwi(dataobj, affine, gradient=None, **kwargs):
     gradient : :obj:`numpy.ndarray`
         Gradient values in RAS+b format at the chosen gradient direction.
     kwargs : :obj:`dict`
-        Extra args given to :obj:`nilearn.plotting.plot_anat()`.
+        Extra args given to :obj:`nilearn.plotting.plot_anat`.
 
     Returns
     -------
@@ -314,7 +314,7 @@ def draw_points(gradients, ax, rad_min=0.3, rad_max=0.7, colormap="viridis"):
     ----------
     gradients : :obj:`numpy.ndarray`
         An (N, 4) shaped array of the gradient table in RAS+B format.
-    ax : :obj:`matplotlib.axes.Axis`
+    ax : :obj:`matplotlib.axes.Axes`
         The matplotlib axes instance to plot in.
     rad_min : :obj:`float` between 0 and 1
         Minimum radius of the circle that renders a gradient direction.
@@ -383,7 +383,7 @@ def plot_gradients(
         An (N, 4) shaped array of the gradient table in RAS+B format.
     title : :obj:`str`
         Plot title.
-    ax : :obj:`matplotlib.axes.Axis`
+    ax : :obj:`matplotlib.axes.Axes`
         A figure's axis to plot on.
     spacing : :obj:`float`
         Plot spacing.
@@ -392,7 +392,7 @@ def plot_gradients(
 
     Returns
     -------
-    ax : :obj:`matplotlib.axes.Axis`
+    ax : :obj:`matplotlib.axes.Axes`
         The figure's axis where the data is plotted.
 
     """
@@ -467,9 +467,12 @@ def nii_to_carpetplot_data(
         Boolean or segmentation mask of DW imaging data
     segment_labels : :obj:`dict`, optional
         Dictionary of segment labels
-        e.g. {'Cerebral_White_Matter': [2, 41],
-              'Cerebral_Cortex': [3, 42],
-              'Ventricle': [4, 14, 15, 43, 72]}
+
+        .. code-block:: python
+
+            {'Cerebral_White_Matter': [2, 41],
+             'Cerebral_Cortex': [3, 42],
+             'Ventricle': [4, 14, 15, 43, 72]}
 
     Returns
     ---------
@@ -543,9 +546,12 @@ def get_segments(segment_mask, segment_labels):
         Segmentation mask of DW imaging data
     segment_labels : :obj:`dict`
         Dictionary of segment labels
-        e.g. {'Cerebral_White_Matter': [2, 41],
-              'Cerebral_Cortex': [3, 42],
-              'Ventricle': [4, 14, 15, 43, 72]}
+
+        .. code-block:: python
+
+            {'Cerebral_White_Matter': [2, 41],
+             'Cerebral_Cortex': [3, 42],
+             'Ventricle': [4, 14, 15, 43, 72]}
 
     Returns
     ---------

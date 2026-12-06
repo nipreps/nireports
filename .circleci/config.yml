@@ -6,7 +6,7 @@ orbs:
 jobs:
   test_pytest:
     docker:
-      - image: cimg/python:3.12
+      - image: cimg/python:3.15
         auth:
           username: $DOCKER_USER
           password: $DOCKER_PAT
@@ -19,7 +19,9 @@ jobs:
 
       - run:
           name: Install package
-          command: pip install .[test]
+          command: |
+            uv sync --locked --group test
+            echo 'source .venv/bin/activate' >> "$BASH_ENV"
 
       - run:
           name: Install git-annex and datalad

@@ -1077,7 +1077,7 @@ def plot_raincloud(
     feature : :obj:`str`
         The feature of interest to be plot.
     palette : :obj:`str`, optional
-        Color palette name provided to :func:`sns.stripplot`.
+        Color palette name provided to :func:`seaborn.stripplot`.
     orient : :obj:`str`, optional
         Plot orientation (``v`` or ``h``).
     density : :obj:`bool`, optional

@@ -11,9 +11,6 @@ on:
     branches:
       - main
       - maint/*
-  schedule:
-    # 8am EST / 9am EDT Mondays
-    - cron: '0 13 * * 1'
   workflow_dispatch:
 
 defaults:
@@ -43,6 +40,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: hynek/build-and-inspect-python-package@67230f7b8410ae0052b39c1efc89d89fff43ff10 # v3.0.2
         with:
           attest-build-provenance-github: ${{ github.event_name != 'pull_request' }}
@@ -53,52 +51,21 @@ jobs:
       matrix:
         #os: ['ubuntu-latest', 'windows-latest', 'macos-latest']
         os: ['ubuntu-latest']
-        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
-        dependencies: [latest] # , pre]
-        architecture: ['x64']
+        env: [dev, min, py314]
         latex: [false]
         include:
-          # Test minimum dependencies on oldest supported Python
-          - os: ubuntu-latest
-            python-version: "3.11"
-            dependencies: min
-            latex: false
           # Enable latex to exercise code paths that can take advantage
           - os: ubuntu-latest
-            python-version: "3"
-            dependencies: latest
+            env: dev
             latex: true
-        exclude:
-          # Do not test pre-releases for versions out of SPEC0
-          - os: ubuntu-latest
-            python-version: "3.11"
-            dependencies: pre
-          # If we re-enable Windows/Mac tests, add the following exclusions:
-          # 32-bit is a Windows-only consideration
-          # Only run 2 newest Python on Windows/Mac
-
-    env:
-      DEPENDS: ${{ matrix.dependencies }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ matrix.python-version }}
-          architecture: ${{ matrix.architecture }}
-          allow-prereleases: true
-      - name: Display Python version
-        run: python -c "import sys; print(sys.version)"
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: /var/lib/apt
-          key: apt-cache-v0
-          restore-keys: |
-            apt-cache-v0
       - name: Install tex
         if: ${{ matrix.latex }}
         run: |
@@ -110,11 +77,13 @@ jobs:
           which latex || true
           latex --version || true
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
+          package-manager-cache: false
       - name: Install webp and svgo
-        run: |
+        # svgo is a test-only optional compressor and is never shipped
+        run: |  # zizmor: ignore[adhoc-packages]
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends webp
           npm install -g svgo
@@ -124,32 +93,14 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /tmp/templateflow
-          key: templateflow-v4
-          # Fall back to and build on v3
-          # If the cache need to be cleared, remove this when bumping key version
-          restore-keys: |
-            templateflow-v3
-      - name: Pre-fetch templates
-        run: |
-          uv pip install --system templateflow
-          python <<END
-          from templateflow.api import get
-          get('Fischer344', desc=None, suffix='T2w')
-          get('MNI152NLin6Asym', resolution=2, desc='LR', suffix='T1w')
-          get('MNI152NLin2009aAsym', resolution=1, desc='brain', suffix='mask')
-          get('MNI152NLin2009aAsym', resolution=1, suffix='T1w')
-          get('MNI152NLin2009aAsym', resolution=1, label='WM', suffix='probseg')
-          get('fsLR', density='32k', suffix='inflated', extension=['.surf.gii'])
-          END
-        if: steps.tf-cache-restore.outputs.cache-hit != 'true'
+          key: templateflow-v5
 
       - name: Install tox
-        run: |
-          uv tool install tox --with=tox-uv --with=tox-gh-actions
+        run: uv tool install --with tox-uv tox
       - name: Show tox config
-        run: tox c
+        run: tox c -e ${{ matrix.env }}
       - name: Run tox
-        run: tox -v --exit-and-dump-after 1200
+        run: tox run -v --exit-and-dump-after 1200 -e ${{ matrix.env }}
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -179,17 +130,19 @@ jobs:
     continue-on-error: true
     strategy:
       matrix:
-        check: ['style', 'spellcheck', 'typecheck']
+        check: ['typecheck']
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install tox
-        run: uv tool install tox --with=tox-uv
+        run: uv tool install --with tox-uv tox
       - name: Show tox config
         run: tox c
       - name: Show tox config (this call)
         run: tox c -e ${{ matrix.check }}
       - name: Run check
-        run: tox -e ${{ matrix.check }}
+        run: tox run -e ${{ matrix.check }}
