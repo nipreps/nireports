@@ -22,12 +22,12 @@ release = get_version("nireports")
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
 extensions = [
+    "sphinx.ext.apidoc",
     "sphinx.ext.autodoc",
     "sphinx.ext.doctest",
     "sphinx.ext.intersphinx",
     "sphinx.ext.mathjax",
     "sphinx.ext.viewcode",
-    "sphinxcontrib.apidoc",
     "nipype.sphinxext.apidoc",
 ]
 
@@ -45,7 +45,9 @@ napoleon_custom_sections = [
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+# sphinx.ext.apidoc always writes api/modules.rst; api.rst lists the
+# packages itself.
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "api/modules.rst"]
 
 
 # -- Options for HTML output -------------------------------------------------
@@ -57,11 +59,22 @@ html_theme = "furo"
 
 # -- Extension configuration -------------------------------------------------
 
-apidoc_module_dir = "../nireports"
-apidoc_output_dir = "api"
-apidoc_excluded_paths = ["conftest.py", "*/tests/*", "tests/*", "data/*", "testing.py"]
-apidoc_separate_modules = True
-apidoc_extra_args = ["--module-first", "-d 1", "-T"]
+apidoc_modules = [
+    {
+        "path": "../nireports",
+        "destination": "api",
+        "exclude_patterns": [
+            "../nireports/conftest.py",
+            "../nireports/*/tests/*",
+            "../nireports/tests/*",
+            "../nireports/data/*",
+            "../nireports/testing.py",
+        ],
+        "separate_modules": True,
+        "module_first": True,
+        "max_depth": 1,
+    },
+]
 
 # -- Options for intersphinx extension ---------------------------------------
 

@@ -52,7 +52,6 @@ notebook = ["ipython >= 8.31"]
 doc = [
     "furo >= 2025.12.19",
     "sphinx >= 9.2",
-    "sphinxcontrib-apidoc >= 0.6",
 ]
 test = [
     "coverage[toml] >= 7.18",
