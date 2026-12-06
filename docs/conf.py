@@ -80,16 +80,14 @@ apidoc_modules = [
 
 # Example configuration for intersphinx: refer to the Python standard library.
 intersphinx_mapping = {
-    "bids": ("https://bids-standard.github.io/pybids/", None),
     "matplotlib": ("https://matplotlib.org/stable", None),
     "nibabel": ("https://nipy.org/nibabel/", None),
+    "nilearn": ("https://nilearn.github.io/stable/", None),
     "nipype": ("https://nipype.readthedocs.io/en/latest/", None),
     "numpy": ("https://numpy.org/doc/stable/", None),
-    "pandas": ("https://pandas.pydata.org/pandas-docs/dev", None),
     "python": ("https://docs.python.org/3/", None),
     "scipy": ("https://docs.scipy.org/doc/scipy/", None),
-    "smriprep": ("https://www.nipreps.org/smriprep/", None),
-    "surfplot": ("https://surfplot.readthedocs.io/en/latest/", None),
-    "templateflow": ("https://www.templateflow.org/python-client", None),
+    "seaborn": ("https://seaborn.pydata.org/", None),
+    "sklearn": ("https://scikit-learn.org/stable/", None),
 }
 intersphinx_timeout = 10
