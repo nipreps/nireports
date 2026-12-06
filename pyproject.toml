@@ -105,17 +105,8 @@ version-file = "nireports/_version.py"
 
 [tool.ruff]
 line-length = 99
-exclude = [
-  ".eggs",
-  ".git",
-  ".hg",
-  ".mypy_cache",
-  ".tox",
-  ".venv",
-  "venv",
-  "_build",
+extend-exclude = [
   "build",
-  "dist",
   "nireports/tests/data/**",
   "nireports/assembler/data/tests/work/**",
   "nireports/assembler/data/tests/crashfile.txt",
@@ -154,36 +145,27 @@ ignore = [
   "RUF012",
 ]
 
-[tool.ruff.lint.flake8-quotes]
-inline-quotes = "double"
-
 [tool.ruff.lint.extend-per-file-ignores]
 "*/__init__.py" = ["F401"]
 "docs/conf.py" = ["E265"]
 "nireports/_vendored/svgutils/*.py" = ["EXE001"]
 
-[tool.ruff.format]
-quote-style = "double"
-
 [tool.ruff.lint.isort]
 known-first-party=["nireports"]
 
 [tool.pytest.ini_options]
-minversion = "6"
+minversion = "9"
 testpaths = ["nireports"]
 log_level = "INFO"
-xfail_strict = true
+strict = true
 norecursedirs = [".git"]
 addopts = [
   "-svx",
   "-ra",
-  "--strict-config",
-  "--strict-markers",
   "--doctest-modules",
   # Config pytest-cov
   "--cov=nireports",
   "--cov-report=xml",
-  "--cov-config=pyproject.toml",
 ]
 doctest_optionflags = "ALLOW_UNICODE NORMALIZE_WHITESPACE ELLIPSIS"
 env = "PYTHONHASHSEED=0"
@@ -191,7 +173,6 @@ filterwarnings = [
     "ignore::DeprecationWarning",
     "ignore:.*bool will be deprecated in a future version.*:PendingDeprecationWarning",
 ]
-junit_family = "xunit2"
 
 
 [tool.coverage.run]
@@ -205,7 +186,7 @@ omit = [
 
 [tool.coverage.report]
 # Regexes for lines to exclude from consideration
-exclude_lines = [
+exclude_also = [
     'raise NotImplementedError',
     'warnings\.warn',
 ]
