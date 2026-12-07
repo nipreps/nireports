@@ -247,7 +247,7 @@ def extract_svg(
     image_svg = re.sub(r' height="[0-9]+[a-z]*"', "", image_svg, count=1)
     image_svg = re.sub(r' width="[0-9]+[a-z]*"', "", image_svg, count=1)
     image_svg = re.sub(
-        r" viewBox", ' preseveAspectRation="xMidYMid meet" viewBox', image_svg, count=1
+        r" viewBox", ' preserveAspectRatio="xMidYMid meet" viewBox', image_svg, count=1
     )
     start_tag = "<svg "
     start_idx = image_svg.find(start_tag)
