@@ -167,8 +167,6 @@ def svg_compress(image: str, compress: bool | L["auto"] = "auto") -> str:
 
 def svg2str(display_object: DisplayObject, dpi: int = 300) -> str:
     """Serialize a nilearn display object to string."""
-    from io import StringIO
-
     image_buf = StringIO()
     figure = display_object.frame_axes.figure
     assert isinstance(figure, mpl.figure.Figure)
@@ -446,8 +444,6 @@ def transform_to_2d(data: npt.NDArray, max_axis: int) -> npt.NDArray:
     Projects 3d data cube along one axis using maximum intensity with
     preservation of the signs. Adapted from nilearn.
     """
-    import numpy as np
-
     # get the shape of the array we are projecting to
     new_shape = list(data.shape)
     del new_shape[max_axis]

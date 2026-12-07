@@ -306,7 +306,6 @@ def _plot_anat_with_contours(
 
 def plot_segmentation(anat_file: str, segmentation: str, out_file: str, **kwargs) -> str:
     """Plot a segmentation (from MRIQC)."""
-    from nilearn.plotting import plot_anat
     from nitransforms.io.afni import _dicom_real_to_card
 
     vmax = kwargs.get("vmax")
