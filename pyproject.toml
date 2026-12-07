@@ -34,7 +34,7 @@ dependencies = [
     "scikit-learn >= 1.6",
     "scipy >= 1.15",
     "seaborn >= 0.13",
-    "templateflow >= 23.1",
+    "templateflow>=26.0.0rc1",
     "lxml >= 5.3",  # required by vendored svgutils
 ]
 dynamic = ["version"]
