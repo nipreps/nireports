@@ -48,7 +48,7 @@ summary_meta = {
 }
 
 
-@pytest.fixture()
+@pytest.fixture
 def bids_sessions(tmpdir_factory):
     f, _ = plt.subplots()
     svg_dir = tmpdir_factory.mktemp("work") / "nireports"
@@ -118,7 +118,7 @@ def bids_sessions(tmpdir_factory):
     return svg_dir.dirname
 
 
-@pytest.fixture()
+@pytest.fixture
 def test_report1():
     test_data_path = data.load("tests", "work", "reportlets")
     out_dir = tempfile.mkdtemp()
@@ -132,7 +132,7 @@ def test_report1():
     )
 
 
-@pytest.fixture()
+@pytest.fixture
 def test_report2(bids_sessions):
     out_dir = tempfile.mkdtemp()
     return Report(
