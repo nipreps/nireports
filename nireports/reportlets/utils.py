@@ -98,8 +98,7 @@ def svg_compress(image: str, compress: bool | L["auto"] = "auto") -> str:
     # Check availability of svgo and cwebp
     if compress is True and not have_compression:
         raise RuntimeError(f"Compression is required, but {compression_missing_msg}")
-    else:
-        compress = (compress is True or compress == "auto") and have_compression
+    compress = (compress is True or compress == "auto") and have_compression
 
     # Compress the SVG file using SVGO
     if compress:
