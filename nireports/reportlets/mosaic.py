@@ -363,9 +363,9 @@ def plot_slice(
         cmap = mpl.colormaps[cmap]
 
     est_vmin, est_vmax = _get_limits(dslice)
-    if not vmin:
+    if vmin is None:
         vmin = est_vmin
-    if not vmax:
+    if vmax is None:
         vmax = est_vmax
 
     if ax is None:
@@ -451,9 +451,9 @@ def plot_slice_tern(
         cmap = mpl.colormaps[cmap]
 
     est_vmin, est_vmax = _get_limits(dslice)
-    if not vmin:
+    if vmin is None:
         vmin = est_vmin
-    if not vmax:
+    if vmax is None:
         vmax = est_vmax
 
     if ax is None:
@@ -714,9 +714,9 @@ def plot_mosaic(
     )
 
     est_vmin, est_vmax = _get_limits(img_data, only_plot_noise=only_plot_noise)
-    if not vmin:
+    if vmin is None:
         vmin = est_vmin
-    if not vmax:
+    if vmax is None:
         vmax = est_vmax
 
     # Fill in the main mosaic panel
