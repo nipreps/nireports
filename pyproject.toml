@@ -110,6 +110,7 @@ extend-exclude = [
   "nireports/assembler/data/tests/work/**",
   "nireports/assembler/data/tests/crashfile.txt",
   "nireports/assembler/data/**/*.tpl",
+  "nireports/_vendored/svgutils/**",
 ]
 
 [tool.ruff.lint]
@@ -147,7 +148,6 @@ ignore = [
 [tool.ruff.lint.extend-per-file-ignores]
 "*/__init__.py" = ["F401"]
 "docs/conf.py" = ["E265"]
-"nireports/_vendored/svgutils/*.py" = ["EXE001"]
 
 [tool.ruff.lint.isort]
 known-first-party=["nireports"]
