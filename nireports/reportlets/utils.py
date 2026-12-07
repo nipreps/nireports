@@ -115,7 +115,7 @@ def svg_compress(image: str, compress: bool | L["auto"] = "auto") -> str:
         except OSError as e:
             from errno import ENOENT
 
-            if compress is True and e.errno == ENOENT:
+            if e.errno == ENOENT:
                 raise
         else:
             image = pout.decode("utf-8")
@@ -374,9 +374,6 @@ def _compose_view(
     ref: int = 0,
 ) -> list[str]:
     from nireports._vendored.svgutils.compose import Unit
-
-    if fg_svgs is None:
-        fg_svgs = []
 
     # Merge SVGs and get roots
     svgs = bg_svgs + fg_svgs

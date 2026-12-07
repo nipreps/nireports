@@ -152,7 +152,7 @@ class SegmentationRC(reporting.ReportCapableInterface):
                 masked=self._masked,
                 compress=self.inputs.compress_report,
             ),
-            fg_svgs=None,
+            fg_svgs=[],
             out_file=self._out_report,
         )
 

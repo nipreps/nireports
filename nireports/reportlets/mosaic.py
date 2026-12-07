@@ -142,8 +142,6 @@ def plot_segs(
     seg_niis is a list of size one, it behaves as if it was plotting the mask.
     """
 
-    plot_params = {} if plot_params is None else plot_params
-
     image_nii = _3d_in_file(image_nii)
     canonical_r = rotation2canonical(image_nii)
     image_nii = rotate_affine(image_nii, rot=canonical_r)
