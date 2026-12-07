@@ -51,8 +51,8 @@ from nireports.tools.timeseries import get_tr as _get_tr
 from nireports.tools.timeseries import nifti_timeseries as _nifti_timeseries
 
 
-@pytest.mark.parametrize("tr", (None, 0.7))
-@pytest.mark.parametrize("sorting", (None, "ward", "linkage"))
+@pytest.mark.parametrize("tr", [None, 0.7])
+@pytest.mark.parametrize("sorting", [None, "ward", "linkage"])
 def test_carpetplot(request, tr, sorting, outdir):
     """Write a carpetplot"""
 
@@ -353,7 +353,7 @@ _views = list(permutations(("axial", "sagittal", "coronal", None), 3)) + [
 
 
 @pytest.mark.parametrize("views", _views)
-@pytest.mark.parametrize("plot_sagittal", (True, False))
+@pytest.mark.parametrize("plot_sagittal", [True, False])
 def test_mriqc_plot_mosaic(tmp_path, test_data_package, outdir, views, plot_sagittal):
     """Exercise the generation of mosaics."""
 
@@ -378,7 +378,7 @@ def test_mriqc_plot_mosaic(tmp_path, test_data_package, outdir, views, plot_sagi
 
 
 @pytest.mark.parametrize("views", _views)
-@pytest.mark.parametrize("plot_sagittal", (True, False))
+@pytest.mark.parametrize("plot_sagittal", [True, False])
 def test_mriqc_plot_mosaic_1(tmp_path, test_data_package, outdir, views, plot_sagittal):
     """Exercise the generation of mosaics."""
 
@@ -417,7 +417,7 @@ def test_mriqc_plot_mosaic_2(tmp_path, test_data_package, outdir):
 
 
 @pytest.mark.parametrize("orient", ["h", "v"])
-@pytest.mark.parametrize("density", (True, False))
+@pytest.mark.parametrize("density", [True, False])
 def test_plot_raincloud(orient, density, tmp_path):
     features_label = "value"
     group_label = "group"
