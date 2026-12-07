@@ -78,7 +78,7 @@ def plot_dwi(dataobj, affine, gradient=None, **kwargs):
             "font.sans-serif": ["Helvetica"],
         }
     ):
-        display = plot_anat(
+        return plot_anat(
             nb.Nifti1Image(dataobj, affine, None),
             vmax=vmax,
             cut_coords=cut_coords,
@@ -86,8 +86,6 @@ def plot_dwi(dataobj, affine, gradient=None, **kwargs):
             colorbar=kwargs.pop("colorbar", False),
             **kwargs,
         )
-
-    return display
 
 
 def plot_heatmap(
@@ -239,8 +237,7 @@ def rotation_matrix(u, v):
     w = w / s
     P = np.outer(w, w)
     Q = np.asarray([[0, -w[2], w[1]], [w[2], 0, -w[0]], [-w[1], w[0], 0]])
-    R = P + c * (np.eye(3) - P) + s * Q
-    return R
+    return P + c * (np.eye(3) - P) + s * Q
 
 
 def draw_circles(positions, radius, n_samples=20):

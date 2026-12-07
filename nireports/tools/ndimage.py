@@ -80,5 +80,4 @@ def _get_values_inside_a_mask(
     nan_mask = np.logical_not(np.isnan(main_data))
     mask = load_api(mask_file, SpatialImage).get_fdata() > 0
 
-    data = main_data[np.logical_and(nan_mask, mask)]
-    return data
+    return main_data[np.logical_and(nan_mask, mask)]
