@@ -305,7 +305,7 @@ def compcor_variance_plot(
         if not np.isnan(
             metadata.loc[(metadata["source"] == source) & (metadata["mask"] == mask)][
                 "singular_value"
-            ].values[0]
+            ].to_numpy()[0]
         ):
             decompositions.append((source, mask))
 
