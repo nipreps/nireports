@@ -59,7 +59,6 @@ def get_tr(img: nb.Nifti1Image | nb.Cifti2Image) -> float:
     if isinstance(img, nb.Cifti2Image):
         return img.header.matrix.get_index_map(0).series_step
     return img.header.get_zooms()[-1]
-    raise RuntimeError("Could not extract TR - unknown data structure type")
 
 
 def cifti_timeseries(
