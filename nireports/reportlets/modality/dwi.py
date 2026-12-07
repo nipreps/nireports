@@ -120,12 +120,13 @@ def plot_heatmap(
     )
     axs[-1].spines[:].set_visible(False)
     axs[-1].grid(which="minor", color="w", linestyle="-", linewidth=1)
+    rng = np.random.default_rng()
     for i, shelldata in enumerate(shells):
         x = shelldata[shelldata < imax]
         y = np.array([scalar[mask]] * len(b_indices[i])).reshape(-1)[shelldata < imax]
 
         if sub_size is not None:
-            choice = np.random.choice(range(x.size), size=sub_size)
+            choice = rng.choice(x.size, size=sub_size)
             x = x[choice]
             y = y[choice]
 
