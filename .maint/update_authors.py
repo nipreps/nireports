@@ -42,7 +42,7 @@ def read_md_table(md_text):
             keys = (k.replace("*", "").strip() for k in prev.split("|"))
             keys = [k.lower() for k in keys if k]
             continue
-        elif not keys:
+        if not keys:
             prev = line
             continue
 

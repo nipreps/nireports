@@ -164,9 +164,7 @@ def _calc_fd(fd_file, fd_radius):
     fd_power = np.sum(translations, axis=1) + (fd_radius * pi / 180) * np.sum(rotations, axis=1)
 
     # FD is zero for the first time point
-    fd_power = np.insert(fd_power, 0, 0)
-
-    return fd_power
+    return np.insert(fd_power, 0, 0)
 
 
 def _get_mean_fd_distribution(fd_files, fd_radius):
