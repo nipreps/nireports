@@ -144,7 +144,7 @@ def test_report2(bids_sessions):
 
 
 @pytest.mark.parametrize(
-    "orderings,expected_entities,expected_value_combos",
+    ("orderings", "expected_entities", "expected_value_combos"),
     [
         (
             ["session", "task", "run"],
@@ -194,7 +194,7 @@ def test_process_orderings_small(
 
 
 @pytest.mark.parametrize(
-    "orderings,expected_entities,first_value_combo,last_value_combo",
+    ("orderings", "expected_entities", "first_value_combo", "last_value_combo"),
     [
         (
             ["session", "task", "ceagent", "run"],
@@ -284,7 +284,7 @@ def test_generated_reportlets(bids_sessions, ordering):
 
 
 @pytest.mark.parametrize(
-    "subject,out_html",
+    ("subject", "out_html"),
     [
         ("sub-01", "sub-01.html"),
         ("sub-sub1", "sub-sub1.html"),
@@ -308,7 +308,7 @@ def test_subject(tmp_path, subject, out_html):
 
 
 @pytest.mark.parametrize(
-    "subject,session,out_html",
+    ("subject", "session", "out_html"),
     [
         ("sub-01", "ses-01", "sub-01_ses-01.html"),
         ("sub-sub1", "ses-ses1", "sub-sub1_ses-ses1.html"),
@@ -334,7 +334,7 @@ def test_session(tmp_path, subject, session, out_html):
 
 
 @pytest.mark.parametrize(
-    "subject_list, out_htmls",
+    ("subject_list", "out_htmls"),
     [
         (
             [("01", None), ("02", "pre"), ("03", ["ses-post", "ses-pre"]), ("04", ["ses-post"])],
