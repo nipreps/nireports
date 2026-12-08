@@ -6,7 +6,7 @@ from pathlib import Path
 
 def main(argv=None):
     """Parse arguments and build a report with the existing assembler."""
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="python -m nireports.cli", description=__doc__)
     parser.add_argument("reportlets_dir", type=Path, help="Directory containing reportlets")
     parser.add_argument("out_dir", type=Path, help="Directory for the assembled report")
     parser.add_argument("--bootstrap-file", type=Path, help="YAML report configuration")
