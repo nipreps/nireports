@@ -18,7 +18,7 @@ class LabeledHistogramInputSpec(_SVGReportCapableInputSpec):
     in_file = File(exists=True, mandatory=True, desc="Image containing values to plot")
     label_file = File(exists=True, desc="Image with positive region labels")
     mapping = traits.Dict(desc="Mapping of integer region labels to display names")
-    xlabel = traits.Str("voxels", usedefault=True, desc="Histogram x-axis label")
+    xlabel = traits.Str("image value", usedefault=True, desc="Histogram x-axis label")
 
 
 class LabeledHistogram(ReportingInterface):
@@ -37,27 +37,34 @@ class LabeledHistogram(ReportingInterface):
         data = image.get_fdata(dtype=np.float32)
         if data.ndim != 3:
             raise ValueError("The input image must be three-dimensional")
+        finite = np.isfinite(data)
         if isdefined(self.inputs.label_file):
             label_image = nb.load(self.inputs.label_file)
+            if label_image.ndim != 3:
+                raise ValueError("The label image must be three-dimensional")
+            labels = np.asanyarray(label_image.dataobj)
+            if not (np.isfinite(labels).all() and np.equal(labels, np.trunc(labels)).all()):
+                raise ValueError("The label image must contain finite integer labels")
             if label_image.shape != image.shape or not np.allclose(label_image.affine, image.affine):
                 label_image = resample_to_img(label_image, image, interpolation="nearest")
-            labels = np.asanyarray(label_image.dataobj)
+                labels = np.asanyarray(label_image.dataobj)
+            mapping = self.inputs.mapping if isdefined(self.inputs.mapping) else {}
+            groups = {}
+            for label in np.unique(labels[finite & (labels > 0)]):
+                name = mapping.get(int(label), str(int(label)))
+                if name in groups:
+                    raise ValueError(f"Multiple region labels use the display name {name!r}")
+                groups[name] = data[finite & (labels == label)]
+            values = groups
         else:
-            labels = data > 0
-
-        valid = np.isfinite(data) & (labels > 0)
-        mapping = self.inputs.mapping if isdefined(self.inputs.mapping) else {}
-        groups = {
-            mapping.get(int(label), str(int(label))): data[valid & (labels == label)]
-            for label in np.unique(labels[valid])
-        }
-        if not groups:
+            values = data[finite]
+        if not len(values):
             raise ValueError("No finite image values are available to plot")
 
         with sns.axes_style("whitegrid"):
             figure, axes = plt.subplots()
             try:
-                sns.histplot(groups, bins=50, ax=axes)
+                sns.histplot(values, bins=50, ax=axes)
                 axes.set_xlabel(self.inputs.xlabel)
                 figure.savefig(self._out_report)
             finally:
