@@ -54,8 +54,6 @@ from nireports.tools.ndimage import load_api
 
 SVGNS = "http://www.w3.org/2000/svg"
 
-G = ty.TypeVar("G", bound=np.generic)
-
 
 class DisplayObject(ty.Protocol):
     frame_axes: mpl.axes.Axes
@@ -100,8 +98,7 @@ def svg_compress(image: str, compress: bool | L["auto"] = "auto") -> str:
     # Check availability of svgo and cwebp
     if compress is True and not have_compression:
         raise RuntimeError(f"Compression is required, but {compression_missing_msg}")
-    else:
-        compress = (compress is True or compress == "auto") and have_compression
+    compress = (compress is True or compress == "auto") and have_compression
 
     # Compress the SVG file using SVGO
     if compress:
@@ -119,7 +116,7 @@ def svg_compress(image: str, compress: bool | L["auto"] = "auto") -> str:
             from errno import ENOENT
 
             if compress is True and e.errno == ENOENT:
-                raise e
+                raise
         else:
             image = pout.decode("utf-8")
 
@@ -264,7 +261,7 @@ def extract_svg(
     return image_svg[start_idx:end_idx]
 
 
-def _bbox(img_data: npt.NDArray[G], bbox_data: npt.NDArray) -> npt.NDArray[G]:
+def _bbox[G: np.generic](img_data: npt.NDArray[G], bbox_data: npt.NDArray) -> npt.NDArray[G]:
     """Calculate the bounding box of a binary segmentation."""
     B = np.argwhere(bbox_data)
     (ystart, xstart, zstart), (ystop, xstop, zstop) = B.min(0), B.max(0) + 1

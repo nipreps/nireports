@@ -82,7 +82,7 @@ class fMRIPlot:
         if confounds is not None:
             for name in confounds.columns:
                 self.confounds[name] = {
-                    "values": confounds[[name]].values.squeeze().tolist(),
+                    "values": confounds[[name]].to_numpy().squeeze().tolist(),
                     "units": units.get(name),
                     "cutoff": vlines.get(name),
                 }

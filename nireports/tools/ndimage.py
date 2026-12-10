@@ -27,20 +27,19 @@
 # niworkflows/utils/images.py
 """Tooling to manipulate n-dimensional images."""
 
+from __future__ import annotations
+
 import os
-import typing as ty
 
 import nibabel as nb
 import numpy as np
 import numpy.typing as npt
 from nibabel.spatialimages import SpatialImage
 
-ImgT = ty.TypeVar("ImgT", bound=nb.filebasedimages.FileBasedImage)
-SpatImgT = ty.TypeVar("SpatImgT", bound=SpatialImage)
-Mat = npt.NDArray[np.float64]
+type Mat = npt.NDArray[np.float64]
 
 
-def rotation2canonical(img: SpatialImage) -> ty.Union[Mat, None]:
+def rotation2canonical(img: SpatialImage) -> Mat | None:
     """Calculate the rotation w.r.t. cardinal axes of input image."""
     img = nb.as_closest_canonical(img)
     # XXX: SpatialImage.affine needs to be typed
@@ -52,7 +51,7 @@ def rotation2canonical(img: SpatialImage) -> ty.Union[Mat, None]:
     return r
 
 
-def rotate_affine(img: SpatImgT, rot: ty.Union[Mat, None] = None) -> SpatImgT:
+def rotate_affine[ImgT: SpatialImage](img: ImgT, rot: Mat | None = None) -> ImgT:
     """Rewrite the affine of a spatial image."""
     if rot is None:
         return img
@@ -63,7 +62,9 @@ def rotate_affine(img: SpatImgT, rot: ty.Union[Mat, None] = None) -> SpatImgT:
     return img.__class__(img.dataobj, affine, img.header)
 
 
-def load_api(path: ty.Union[str, os.PathLike[str]], api: type[ImgT]) -> ImgT:
+def load_api[ImgT: nb.filebasedimages.FileBasedImage](
+    path: str | os.PathLike[str], api: type[ImgT]
+) -> ImgT:
     img = nb.load(path)
     if not isinstance(img, api):
         raise TypeError(f"File {path} does not implement {api} interface")
@@ -71,13 +72,12 @@ def load_api(path: ty.Union[str, os.PathLike[str]], api: type[ImgT]) -> ImgT:
 
 
 def _get_values_inside_a_mask(
-    main_file: ty.Union[str, os.PathLike[str]],
-    mask_file: ty.Union[str, os.PathLike[str]],
-) -> npt.NDArray[np.floating]:
+    main_file: str | os.PathLike[str],
+    mask_file: str | os.PathLike[str],
+) -> npt.NDArray[np.inexact]:
     main_nii = load_api(main_file, SpatialImage)
     main_data = main_nii.get_fdata()
     nan_mask = np.logical_not(np.isnan(main_data))
     mask = load_api(mask_file, SpatialImage).get_fdata() > 0
 
-    data = main_data[np.logical_and(nan_mask, mask)]
-    return data
+    return main_data[np.logical_and(nan_mask, mask)]

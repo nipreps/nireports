@@ -5,6 +5,7 @@
 ci:
   autoupdate_schedule: quarterly
   autoupdate_commit_message: 'chore: update pre-commit hooks'
+  skip: [uv-lock]
 
 exclude: |
     (?x)^(
@@ -21,6 +22,7 @@ repos:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: debug-statements
+      - id: check-added-large-files
       - id: check-yaml
       - id: check-json
       - id: check-toml
@@ -30,14 +32,22 @@ repos:
       - id: check-vcs-permalinks
       - id: pretty-format-json
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: c59bba8fb259db0fec2bbb77ad8ba51ea7341b56  # frozen: v0.15.20
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
     hooks:
       - id: ruff-check
-        args: [ --fix ]
+        args: [ --fix, --show-fixes ]
       - id: ruff-format
   - repo: https://github.com/codespell-project/codespell
-    rev: 2ccb47ff45ad361a21071a7eedda4c37e6ae8c5a  # frozen: v2.4.2
+    rev: 57b21406f092110c18776e39b0bda50d37c945c8  # frozen: v2.4.3
     hooks:
       - id: codespell
         additional_dependencies:
           - tomli
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
+    hooks:
+      - id: zizmor
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0948b7db0bf782a0cf57e1f3ddf12a9a05ef6d40  # frozen: 0.13.12
+    hooks:
+      - id: uv-lock

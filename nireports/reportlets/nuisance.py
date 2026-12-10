@@ -24,6 +24,8 @@
 # other NiPreps projects licensed under the Apache-2.0 terms.
 """Plotting distributions."""
 
+from __future__ import annotations
+
 import math
 import operator
 import os.path as op
@@ -162,9 +164,7 @@ def _calc_fd(fd_file, fd_radius):
     fd_power = np.sum(translations, axis=1) + (fd_radius * pi / 180) * np.sum(rotations, axis=1)
 
     # FD is zero for the first time point
-    fd_power = np.insert(fd_power, 0, 0)
-
-    return fd_power
+    return np.insert(fd_power, 0, 0)
 
 
 def _get_mean_fd_distribution(fd_files, fd_radius):
@@ -1084,7 +1084,7 @@ def plot_raincloud(
     feature : :obj:`str`
         The feature of interest to be plot.
     palette : :obj:`str`, optional
-        Color palette name provided to :func:`sns.stripplot`.
+        Color palette name provided to :func:`seaborn.stripplot`.
     orient : :obj:`str`, optional
         Plot orientation (``v`` or ``h``).
     density : :obj:`bool`, optional
