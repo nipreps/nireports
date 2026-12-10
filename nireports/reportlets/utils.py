@@ -115,7 +115,7 @@ def svg_compress(image: str, compress: bool | L["auto"] = "auto") -> str:
         except OSError as e:
             from errno import ENOENT
 
-            if compress is True and e.errno == ENOENT:
+            if e.errno == ENOENT:
                 raise
         else:
             image = pout.decode("utf-8")
@@ -167,8 +167,6 @@ def svg_compress(image: str, compress: bool | L["auto"] = "auto") -> str:
 
 def svg2str(display_object: DisplayObject, dpi: int = 300) -> str:
     """Serialize a nilearn display object to string."""
-    from io import StringIO
-
     image_buf = StringIO()
     figure = display_object.frame_axes.figure
     assert isinstance(figure, mpl.figure.Figure)
@@ -247,7 +245,7 @@ def extract_svg(
     image_svg = re.sub(r' height="[0-9]+[a-z]*"', "", image_svg, count=1)
     image_svg = re.sub(r' width="[0-9]+[a-z]*"', "", image_svg, count=1)
     image_svg = re.sub(
-        r" viewBox", ' preseveAspectRation="xMidYMid meet" viewBox', image_svg, count=1
+        r" viewBox", ' preserveAspectRatio="xMidYMid meet" viewBox', image_svg, count=1
     )
     start_tag = "<svg "
     start_idx = image_svg.find(start_tag)
@@ -375,9 +373,6 @@ def _compose_view(
 ) -> list[str]:
     from nireports._vendored.svgutils.compose import Unit
 
-    if fg_svgs is None:
-        fg_svgs = []
-
     # Merge SVGs and get roots
     svgs = bg_svgs + fg_svgs
     roots = [f.getroot() for f in svgs]
@@ -449,8 +444,6 @@ def transform_to_2d(data: npt.NDArray, max_axis: int) -> npt.NDArray:
     Projects 3d data cube along one axis using maximum intensity with
     preservation of the signs. Adapted from nilearn.
     """
-    import numpy as np
-
     # get the shape of the array we are projecting to
     new_shape = list(data.shape)
     del new_shape[max_axis]

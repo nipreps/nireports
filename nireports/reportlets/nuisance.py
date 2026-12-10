@@ -304,6 +304,10 @@ def plot_carpet(
         colors = list(mpl.colormaps["Paired"].colors)
         colors[0], colors[1] = colors[1], colors[0]
         colors[2], colors[7] = colors[7], colors[2]
+    else:
+        if isinstance(cmap, str):
+            cmap = mpl.colormaps[cmap]
+        colors = cmap.colors
 
     if detrend:
         from nilearn.signal import clean
@@ -542,11 +546,8 @@ def spikesplot(
     ax.set_xticks(xticks)
 
     if not hide_x:
-        if tr is None:
-            ax.set_xlabel("time (frame #)")
-        else:
-            ax.set_xlabel("time (s)")
-            ax.set_xticklabels([f"{t:.2f}" for t in (tr * np.array(xticks)).tolist()])
+        ax.set_xlabel("time (s)")
+        ax.set_xticklabels([f"{t:.2f}" for t in (tr * np.array(xticks)).tolist()])
 
     # Handle Y axis
     ylabel = "slice-wise noise average on background"
