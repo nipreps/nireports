@@ -161,10 +161,14 @@ def _compose_fd_panel_svg(
 
     return [
         '<g class="fd-plot" aria-label="Framewise displacement">',
-        f'<line class="fd-axis" x1="{fd_x_start}" x2="{fd_x_end}" '
-        f'y1="{fd_axis_y}" y2="{fd_axis_y}" />',
-        f'<line class="fd-axis" x1="{fd_x_start}" x2="{fd_x_start}" '
-        f'y1="{fd_axis_y_top}" y2="{fd_axis_y}" />',
+        (
+            f'<line class="fd-axis" x1="{fd_x_start}" x2="{fd_x_end}" '
+            f'y1="{fd_axis_y}" y2="{fd_axis_y}" />'
+        ),
+        (
+            f'<line class="fd-axis" x1="{fd_x_start}" x2="{fd_x_start}" '
+            f'y1="{fd_axis_y_top}" y2="{fd_axis_y}" />'
+        ),
         *tick_elems,
         *label_elems,
         *line_elems,
@@ -172,15 +176,21 @@ def _compose_fd_panel_svg(
         *x_tick_elems,
         *x_label_elems,
         f'<circle id="fd-marker" r="6" cx="{fd_x_start}" cy="{fd_axis_y}" />',
-        f'<text id="fd-value" x="{fd_x_start}" '
-        f'y="{fd_axis_y_top - 12}" aria-live="polite"></text>',
-        f'<text x="{fd_x_start - fd_label_offset}" y="{fd_label_y:.2f}" '
-        'font-size="14" text-anchor="middle" transform='
-        f'"rotate(-90 {fd_x_start - fd_label_offset},{fd_label_y:.2f})">'
-        "FD (mm)</text>",
-        f'<text x="{(fd_x_start + fd_x_end) / 2:.2f}" '
-        f'y="{fd_axis_y + 35}" font-size="14" text-anchor="middle">'
-        "Frames</text>",
+        (
+            f'<text id="fd-value" x="{fd_x_start}" '
+            f'y="{fd_axis_y_top - 12}" aria-live="polite"></text>'
+        ),
+        (
+            f'<text x="{fd_x_start - fd_label_offset}" y="{fd_label_y:.2f}" '
+            'font-size="14" text-anchor="middle" transform='
+            f'"rotate(-90 {fd_x_start - fd_label_offset},{fd_label_y:.2f})">'
+            "FD (mm)</text>"
+        ),
+        (
+            f'<text x="{(fd_x_start + fd_x_end) / 2:.2f}" '
+            f'y="{fd_axis_y + 35}" font-size="14" text-anchor="middle">'
+            "Frames</text>"
+        ),
         "</g>",
     ]
 
@@ -219,8 +229,10 @@ def _compose_motion_svg(
     total_duration = duration * n_frames
 
     svg_parts: list[str] = [
-        '<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg" '
+            f'width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
+        ),
         "<style>",
         (
             ".frame {"

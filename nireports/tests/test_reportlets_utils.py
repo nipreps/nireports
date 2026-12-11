@@ -241,7 +241,7 @@ def test_load_framewise_displacement(tmp_path):
     fd_path = tmp_path / "fd.tsv"
 
     fd_path.write_text("other\n1.0\n")
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"Could not find a .* column"):
         load_framewise_displacement(str(fd_path))
 
     fd_path.write_text("framewise_displacement\n0.1\n0.2\n")
