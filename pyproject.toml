@@ -35,6 +35,7 @@ dependencies = [
     "scipy >= 1.15",
     "seaborn >= 0.13",
     "templateflow >= 23.1",
+    "imageio >= 2.34",
     "lxml >= 5.3",  # required by vendored svgutils
 ]
 dynamic = ["version"]
