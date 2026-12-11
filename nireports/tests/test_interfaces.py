@@ -59,7 +59,7 @@ def test_CompCorVariancePlot(datadir):
     _smoke_test_report(cc_rpt, "compcor_variance.svg")
 
 
-@pytest.mark.parametrize("ignore_initial_volumes", (0, 1))
+@pytest.mark.parametrize("ignore_initial_volumes", [0, 1])
 def test_ConfoundsCorrelationPlot(datadir, ignore_initial_volumes):
     """confounds correlation report test"""
     confounds_file = os.path.join(datadir, "confounds_test.tsv")
@@ -72,7 +72,7 @@ def test_ConfoundsCorrelationPlot(datadir, ignore_initial_volumes):
 
 
 @pytest.mark.parametrize("orient", ["h", "v"])
-@pytest.mark.parametrize("density", (True, False))
+@pytest.mark.parametrize("density", [True, False])
 def test_RaincloudPlot(orient, density, tmp_path):
     """Raincloud plot report test"""
     features_label = "value"

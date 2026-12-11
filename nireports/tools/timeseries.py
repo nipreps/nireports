@@ -27,7 +27,8 @@
 # niworkflows/utils/timeseries.py
 """Extracting signals from NIfTI and CIFTI2 files."""
 
-import typing as ty
+from __future__ import annotations
+
 from collections.abc import Sequence
 
 import nibabel as nb
@@ -37,7 +38,7 @@ import numpy.typing as npt
 from .ndimage import load_api
 
 
-def get_tr(img: ty.Union[nb.Nifti1Image, nb.Cifti2Image]) -> float:
+def get_tr(img: nb.Nifti1Image | nb.Cifti2Image) -> float:
     """
     Attempt to extract repetition time from NIfTI/CIFTI header.
 
@@ -57,13 +58,11 @@ def get_tr(img: ty.Union[nb.Nifti1Image, nb.Cifti2Image]) -> float:
     """
     if isinstance(img, nb.Cifti2Image):
         return img.header.matrix.get_index_map(0).series_step
-    else:
-        return img.header.get_zooms()[-1]
-    raise RuntimeError("Could not extract TR - unknown data structure type")
+    return img.header.get_zooms()[-1]
 
 
 def cifti_timeseries(
-    dataset: ty.Union[str, nb.Cifti2Image],
+    dataset: str | nb.Cifti2Image,
 ) -> tuple[npt.NDArray[np.float32], dict[str, list[int]]]:
     """Extract timeseries from CIFTI2 dataset."""
     dataset = load_api(dataset, nb.Cifti2Image) if isinstance(dataset, str) else dataset
@@ -83,19 +82,19 @@ def cifti_timeseries(
         label = labels.get(bm.brain_structure, "Other")
         seg[label] += list(range(bm.index_offset, bm.index_offset + bm.index_count))
 
-    return dataset.get_fdata(dtype=np.float32).T, seg
+    return np.asanyarray(dataset.dataobj, np.float32).T, seg
 
 
 def nifti_timeseries(
-    dataset: ty.Union[str, nb.Nifti1Image],
-    segmentation: ty.Union[str, nb.Nifti1Image, None] = None,
+    dataset: str | nb.Nifti1Image,
+    segmentation: str | nb.Nifti1Image | None = None,
     labels: Sequence[str] = ("Ctx GM", "dGM", "WM+CSF", "Cb", "Crown"),
     remap_rois: bool = False,
-    lut: ty.Union[npt.NDArray[np.uint8], None] = None,
-) -> tuple[npt.NDArray[np.float32], ty.Union[dict[str, list[int]], None]]:
+    lut: npt.NDArray[np.uint8] | None = None,
+) -> tuple[npt.NDArray[np.float32], dict[str, list[int]] | None]:
     """Extract timeseries from NIfTI1/2 datasets."""
     dataset = load_api(dataset, nb.Nifti1Image) if isinstance(dataset, str) else dataset
-    data: npt.NDArray[np.float32] = dataset.get_fdata(dtype="float32").reshape(
+    data: npt.NDArray[np.float32] = np.asanyarray(dataset.dataobj, np.float32).reshape(
         (-1, dataset.shape[-1])
     )
 

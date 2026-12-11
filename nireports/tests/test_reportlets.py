@@ -64,8 +64,8 @@ def _dummy_frame(width=20, height=10, channels=3, value=128):
     return np.full((height, width, channels), value, dtype=np.uint8)
 
 
-@pytest.mark.parametrize("tr", (None, 0.7))
-@pytest.mark.parametrize("sorting", (None, "ward", "linkage"))
+@pytest.mark.parametrize("tr", [None, 0.7])
+@pytest.mark.parametrize("sorting", [None, "ward", "linkage"])
 def test_carpetplot(request, tr, sorting, outdir):
     """Write a carpetplot"""
 
@@ -366,7 +366,7 @@ _views = list(permutations(("axial", "sagittal", "coronal", None), 3)) + [
 
 
 @pytest.mark.parametrize("views", _views)
-@pytest.mark.parametrize("plot_sagittal", (True, False))
+@pytest.mark.parametrize("plot_sagittal", [True, False])
 def test_mriqc_plot_mosaic(tmp_path, test_data_package, outdir, views, plot_sagittal):
     """Exercise the generation of mosaics."""
 
@@ -391,7 +391,7 @@ def test_mriqc_plot_mosaic(tmp_path, test_data_package, outdir, views, plot_sagi
 
 
 @pytest.mark.parametrize("views", _views)
-@pytest.mark.parametrize("plot_sagittal", (True, False))
+@pytest.mark.parametrize("plot_sagittal", [True, False])
 def test_mriqc_plot_mosaic_1(tmp_path, test_data_package, outdir, views, plot_sagittal):
     """Exercise the generation of mosaics."""
 
@@ -430,7 +430,7 @@ def test_mriqc_plot_mosaic_2(tmp_path, test_data_package, outdir):
 
 
 @pytest.mark.parametrize("orient", ["h", "v"])
-@pytest.mark.parametrize("density", (True, False))
+@pytest.mark.parametrize("density", [True, False])
 def test_plot_raincloud(orient, density, tmp_path):
     features_label = "value"
     group_label = "group"
@@ -602,7 +602,7 @@ def test_create_cmap(outdir):
     assert ls_cmap._lut.shape == orig_cmap._lut.shape
     assert np.allclose(ls_cmap._lut[0, -1], 0.0)
     assert np.allclose(ls_cmap._lut[ls_cmap.N - 1, -1], max_alpha)
-    assert np.all(0.0 <= ls_cmap._lut[:, -1]) and np.all(ls_cmap._lut[:, -1] <= max_alpha)  # noqa: SIM300
+    assert np.all(0.0 <= ls_cmap._lut[:, -1]) and np.all(ls_cmap._lut[:, -1] <= max_alpha)  # noqa: PT018, SIM300
     # Check that all values (excluding the bad/over/under) are monotonically increasing
     assert np.all(np.diff(ls_cmap._lut[: ls_cmap.N - 1, -1]) >= 0)
     assert list(orig_cmap._segmentdata) == list(ls_cmap._segmentdata)
