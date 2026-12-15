@@ -1485,7 +1485,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.6" },
     { name = "scipy", specifier = ">=1.15" },
     { name = "seaborn", specifier = ">=0.13" },
-    { name = "templateflow", specifier = ">=26.0.0rc3" },
+    { name = "templateflow", specifier = ">=26.0.0rc4" },
 ]
 provides-extras = ["nitransforms", "notebook"]
 
@@ -2521,7 +2521,7 @@ wheels = [
 
 [[package]]
 name = "templateflow"
-version = "26.0.0rc3"
+version = "26.0.0rc4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "acres" },
@@ -2530,9 +2530,9 @@ dependencies = [
     { name = "requests" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a5/da/dc507ebfd1157a32212a1d237adfd8fc0a8743dfdfe05d1ede07ce536621/templateflow-26.0.0rc3.tar.gz", hash = "sha256:176a26d82c038dba08225c0d3f09b9eb5280e35f7f41ac7c9f92639c4e786301", size = 3721765, upload-time = "2026-12-15T13:01:36.51Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d8/d4/e0117bc74591ab5c27c2bf7b1bcf8ff58001a35b19965e3d23f4f0dabff6/templateflow-26.0.0rc4.tar.gz", hash = "sha256:8082c137a855900bace2ad6fc662f62e71a1d9b00055e22da6223968d4901ed5", size = 3722774, upload-time = "2026-12-15T15:32:28.32Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/55/07/f6c5633bcd69e39116efc283de40b4fe5b6b9f11b10175fc084c46c83244/templateflow-26.0.0rc3-py3-none-any.whl", hash = "sha256:8de2f6a840a58c11d87dd7ff016cc29b39af08d1ac22337356338cea69709562", size = 2263675, upload-time = "2026-12-15T13:01:34.982Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/a8/40c618c549541ed7982bce52f1bae2f6232d4e36f7792df2d3b9541401e8/templateflow-26.0.0rc4-py3-none-any.whl", hash = "sha256:bba619885cf7f2c2206618d1c0e38733ab42c303b852b3ce97a7dbc86ce37adf", size = 2264399, upload-time = "2026-12-15T15:32:27.031Z" },
 ]
 
 [[package]]
