@@ -24,7 +24,6 @@
 
 import os
 
-from looseversion import LooseVersion
 from nipype import logging
 from nipype.interfaces import freesurfer as fs
 from nipype.interfaces import fsl
@@ -133,7 +132,7 @@ class ApplyXFMRPT(FLIRTRPT, fsl.ApplyXFM):
 
 
 _BBRegisterInputSpec: type[TraitedSpec] = fs.preprocess.BBRegisterInputSpec6
-if LooseVersion("0.0.0") < fs.Info.looseversion() < LooseVersion("6.0.0"):
+if "0.0.0" < fs.Info.looseversion() < "6.0.0":
     _BBRegisterInputSpec = fs.preprocess.BBRegisterInputSpec
 
 

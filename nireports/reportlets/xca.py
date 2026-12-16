@@ -80,7 +80,6 @@ def plot_melodic_components(
     """
     import os
 
-    import numpy as np
     import pylab as plt
     import seaborn as sns
     from matplotlib.gridspec import GridSpec

@@ -25,8 +25,15 @@
 from templateflow.api import get
 
 get("Fischer344", desc=None, suffix="T2w")
+get("MNI152Lin", resolution=2, desc=None, suffix="T1w")
+get("MNI152Lin", resolution=2, desc="brain", suffix="mask")
 get("MNI152NLin6Asym", resolution=2, desc="LR", suffix="T1w")
 get("MNI152NLin2009aAsym", resolution=1, desc="brain", suffix="mask")
 get("MNI152NLin2009aAsym", resolution=1, suffix="T1w")
 get("MNI152NLin2009aAsym", resolution=1, label="WM", suffix="probseg")
+get("OASIS30ANTs", resolution=1, desc=None, suffix="T1w")
+get("OASIS30ANTs", resolution=1, desc="brain", suffix="mask")
+get("OASIS30ANTs", resolution=1, label="brain", suffix="probseg")
+get("OASIS30ANTs", resolution=1, desc="BrainCerebellumRegistration", suffix="mask")
+get("OASIS30ANTs", resolution=1, desc="4", suffix="dseg")
 get("fsLR", density="32k", suffix="inflated", extension=[".surf.gii"])

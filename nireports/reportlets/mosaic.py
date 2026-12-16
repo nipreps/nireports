@@ -142,8 +142,6 @@ def plot_segs(
     seg_niis is a list of size one, it behaves as if it was plotting the mask.
     """
 
-    plot_params = {} if plot_params is None else plot_params
-
     image_nii = _3d_in_file(image_nii)
     canonical_r = rotation2canonical(image_nii)
     image_nii = rotate_affine(image_nii, rot=canonical_r)
@@ -308,7 +306,6 @@ def _plot_anat_with_contours(
 
 def plot_segmentation(anat_file: str, segmentation: str, out_file: str, **kwargs) -> str:
     """Plot a segmentation (from MRIQC)."""
-    from nilearn.plotting import plot_anat
     from nitransforms.io.afni import _dicom_real_to_card
 
     vmax = kwargs.get("vmax")
@@ -365,9 +362,9 @@ def plot_slice(
         cmap = mpl.colormaps[cmap]
 
     est_vmin, est_vmax = _get_limits(dslice)
-    if not vmin:
+    if vmin is None:
         vmin = est_vmin
-    if not vmax:
+    if vmax is None:
         vmax = est_vmax
 
     if ax is None:
@@ -453,9 +450,9 @@ def plot_slice_tern(
         cmap = mpl.colormaps[cmap]
 
     est_vmin, est_vmax = _get_limits(dslice)
-    if not vmin:
+    if vmin is None:
         vmin = est_vmin
-    if not vmax:
+    if vmax is None:
         vmax = est_vmax
 
     if ax is None:
@@ -716,9 +713,9 @@ def plot_mosaic(
     )
 
     est_vmin, est_vmax = _get_limits(img_data, only_plot_noise=only_plot_noise)
-    if not vmin:
+    if vmin is None:
         vmin = est_vmin
-    if not vmax:
+    if vmax is None:
         vmax = est_vmax
 
     # Fill in the main mosaic panel

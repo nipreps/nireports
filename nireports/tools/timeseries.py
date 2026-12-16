@@ -65,7 +65,8 @@ def cifti_timeseries(
     dataset: str | nb.Cifti2Image,
 ) -> tuple[npt.NDArray[np.float32], dict[str, list[int]]]:
     """Extract timeseries from CIFTI2 dataset."""
-    dataset = load_api(dataset, nb.Cifti2Image) if isinstance(dataset, str) else dataset
+    if isinstance(dataset, str):
+        dataset = load_api(dataset, nb.Cifti2Image)
 
     if dataset.nifti_header.get_intent()[0] != "ConnDenseSeries":
         raise ValueError("Not a dense timeseries")
@@ -93,7 +94,8 @@ def nifti_timeseries(
     lut: npt.NDArray[np.uint8] | None = None,
 ) -> tuple[npt.NDArray[np.float32], dict[str, list[int]] | None]:
     """Extract timeseries from NIfTI1/2 datasets."""
-    dataset = load_api(dataset, nb.Nifti1Image) if isinstance(dataset, str) else dataset
+    if isinstance(dataset, str):
+        dataset = load_api(dataset, nb.Nifti1Image)
     data: npt.NDArray[np.float32] = np.asanyarray(dataset.dataobj, np.float32).reshape(
         (-1, dataset.shape[-1])
     )
@@ -102,9 +104,8 @@ def nifti_timeseries(
         return data, None
 
     # Open NIfTI and extract numpy array
-    segmentation = (
-        load_api(segmentation, nb.Nifti1Image) if isinstance(segmentation, str) else segmentation
-    )
+    if isinstance(segmentation, str):
+        segmentation = load_api(segmentation, nb.Nifti1Image)
     seg_data = np.asanyarray(segmentation.dataobj, dtype=int).reshape(-1)
 
     remap_rois = remap_rois or (len(np.unique(seg_data[seg_data > 0])) > len(labels))
