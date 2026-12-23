@@ -38,7 +38,10 @@ from nipype.utils.filemanip import fname_presuffix
 from nireports.reportlets.nuisance import (
     confounds_correlation_plot,
     plot_motion_correction_confounds_cine,
+    plot_motion_overlay,
     plot_raincloud,
+    plot_volumewise_motion,
+    save_plot,
 )
 from nireports.reportlets.utils import load_framewise_displacement
 from nireports.reportlets.xca import compcor_variance_plot
@@ -256,6 +259,80 @@ class RaincloudPlot(SimpleInterface):
             output_file=self._results["out_file"],
             **kwargs,
         )
+        return runtime
+
+
+class _VolumewiseMotionPlotInputSpec(BaseInterfaceInputSpec):
+    frames = traits.Array(mandatory=True, desc="Frame indices.")
+    motion_params = traits.Array(
+        mandatory=True, desc="Six motion parameters (3 translation, 3 rotation)."
+    )
+    ax = traits.Any(desc="Optional matplotlib Axes array.")
+    out_file = traits.Either(None, File, value=None, usedefault=True, desc="Path to save plot")
+
+
+class _VolumewiseMotionPlotOutputSpec(TraitedSpec):
+    out_file = File(exists=True, desc="Path to saved plot")
+
+
+class VolumewiseMotionPlot(SimpleInterface):
+    """Plot frame-wise translations and rotations and save the figure."""
+
+    input_spec = _VolumewiseMotionPlotInputSpec
+    output_spec = _VolumewiseMotionPlotOutputSpec
+
+    def _run_interface(self, runtime):
+        supplied_axis = isdefined(self.inputs.ax)
+        ax = plot_volumewise_motion(
+            self.inputs.frames,
+            self.inputs.motion_params,
+            ax=self.inputs.ax if supplied_axis else None,
+        )
+        out_file = Path(runtime.cwd) / (self.inputs.out_file or "volumewise_motion.svg")
+        save_plot(ax[0].figure, out_file, close=not supplied_axis)
+        self._results["out_file"] = str(out_file.resolve())
+        return runtime
+
+
+class _MotionOverlayPlotInputSpec(BaseInterfaceInputSpec):
+    rel_diff = traits.Array(mandatory=True, desc="Relative motion difference.")
+    img_data = traits.Array(mandatory=True, desc="Imaging data.")
+    brain_mask = traits.Array(mandatory=True, desc="Brain mask.")
+    orientation = traits.Enum(
+        "sagittal", "coronal", "axial", mandatory=True, desc="Slice orientation."
+    )
+    slice_idx = traits.Int(mandatory=True, desc="Slice index.")
+    smooth = traits.Bool(True, usedefault=True, desc="Smooth the relative difference.")
+    colorbar = traits.Bool(True, usedefault=True, desc="Draw a colorbar.")
+    ax = traits.Any(desc="Optional matplotlib Axes.")
+    out_file = traits.Either(None, File, value=None, usedefault=True, desc="Path to save plot")
+
+
+class _MotionOverlayPlotOutputSpec(TraitedSpec):
+    out_file = File(exists=True, desc="Path to saved plot")
+
+
+class MotionOverlayPlot(SimpleInterface):
+    """Plot relative motion differences over a masked image slice."""
+
+    input_spec = _MotionOverlayPlotInputSpec
+    output_spec = _MotionOverlayPlotOutputSpec
+
+    def _run_interface(self, runtime):
+        supplied_axis = isdefined(self.inputs.ax)
+        ax = plot_motion_overlay(
+            self.inputs.rel_diff,
+            self.inputs.img_data,
+            self.inputs.brain_mask,
+            self.inputs.orientation,
+            self.inputs.slice_idx,
+            smooth=self.inputs.smooth,
+            colorbar=self.inputs.colorbar,
+            ax=self.inputs.ax if supplied_axis else None,
+        )
+        out_file = Path(runtime.cwd) / (self.inputs.out_file or "motion_overlay.svg")
+        save_plot(ax.figure, out_file, close=not supplied_axis)
+        self._results["out_file"] = str(out_file.resolve())
         return runtime
 
 

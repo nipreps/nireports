@@ -36,7 +36,9 @@ from nireports.interfaces.nuisance import (
     CompCorVariancePlot,
     ConfoundsCorrelationPlot,
     MotionCorrectionConfoundsPlot,
+    MotionOverlayPlot,
     RaincloudPlot,
+    VolumewiseMotionPlot,
 )
 from nireports.tests.utils import _generate_raincloud_random_data, _write_image
 
@@ -142,6 +144,31 @@ def test_FMRISummary(request, test_data_package, tmp_path, outdir):
 
     if outdir is not None:
         copy(result.outputs.out_file, outdir / "fmriplot_nipype.svg")
+
+
+def test_VolumewiseMotionPlot():
+    frames = np.arange(5)
+    motion_params = np.arange(30, dtype=float).reshape(5, 6)
+
+    report = VolumewiseMotionPlot(frames=frames, motion_params=motion_params)
+    _smoke_test_report(report, "volumewise_motion.svg")
+
+
+@pytest.mark.parametrize("orientation", ["sagittal", "coronal", "axial"])
+def test_MotionOverlayPlot(orientation):
+    img_data = np.ones((4, 5, 6), dtype=float)
+    brain_mask = np.ones(img_data.shape, dtype=bool)
+    rel_diff = np.arange(img_data.size, dtype=float).reshape(img_data.shape)
+
+    report = MotionOverlayPlot(
+        rel_diff=rel_diff,
+        img_data=img_data,
+        brain_mask=brain_mask,
+        orientation=orientation,
+        slice_idx=1,
+        smooth=False,
+    )
+    _smoke_test_report(report, f"motion_overlay_{orientation}.svg")
 
 
 def test_motion_plot_builds_svg(tmp_path, monkeypatch):
