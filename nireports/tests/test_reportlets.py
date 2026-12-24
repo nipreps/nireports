@@ -673,8 +673,8 @@ def test_compose_motion_svg_with_fd_contains_fd_panel():
 @pytest.mark.parametrize("with_fd", [False, True])
 def test_plot_motion_correction_confounds_cine(tmp_path, n_frames, with_fd):
 
-    uncorr_fle = _write_image(tmp_path / "uncorr.nii.gz", (4, 4, 4, n_frames))
-    corr_file = _write_image(tmp_path / "corr.nii.gz", (4, 4, 4, n_frames))
+    uncorr_fle = _write_image(tmp_path / "uncorr.nii.gz", (20, 20, 20, n_frames))
+    corr_file = _write_image(tmp_path / "corr.nii.gz", (20, 20, 20, n_frames))
 
     uncorr_img = load_api(uncorr_fle, nb.spatialimages.SpatialImage)
     corr_img = load_api(corr_file, nb.spatialimages.SpatialImage)
@@ -705,8 +705,8 @@ def test_compose_motion_svg_preserves_frame_payload(tmp_path, n_frames, with_fd)
 
     from nireports.reportlets.utils import compute_common_display_params, render_comparison_frames
 
-    uncorr_fle = _write_image(tmp_path / "uncorr.nii.gz", (4, 4, 4, n_frames))
-    corr_file = _write_image(tmp_path / "corr.nii.gz", (4, 4, 4, n_frames))
+    uncorr_fle = _write_image(tmp_path / "uncorr.nii.gz", (20, 20, 20, n_frames))
+    corr_file = _write_image(tmp_path / "corr.nii.gz", (20, 20, 20, n_frames))
 
     uncorr_img = load_api(uncorr_fle, nb.spatialimages.SpatialImage)
     corr_img = load_api(corr_file, nb.spatialimages.SpatialImage)
