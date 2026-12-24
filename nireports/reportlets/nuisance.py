@@ -1532,7 +1532,8 @@ def plot_raincloud(
         showfliers=True,
         whiskerprops={"linewidth": 2, "zorder": 10},
         saturation=1,
-        orient=orient,
+        vert=None,
+        orientation="vertical" if orient == "v" else "horizontal",
         ax=ax,
     )
 
