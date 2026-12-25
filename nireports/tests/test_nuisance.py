@@ -31,7 +31,6 @@ from nilearn.masking import compute_epi_mask
 from scipy.ndimage import shift
 
 from nireports.reportlets.nuisance import (
-    ORIENTATIONS,
     plot_motion_overlay,
     plot_volumewise_motion,
 )
@@ -73,19 +72,37 @@ def test_plot_volumewise_motion(request, outdir):
         ax[0].figure.savefig(outdir / "volumewise_motion.svg", bbox_inches="tight")
 
 
-@pytest.mark.parametrize("orientation", ORIENTATIONS)
-def test_plot_motion_overlay(motion_data, orientation, outdir):
+def test_plot_motion_overlay(motion_data, outdir):
     data, mask, rel_diff = motion_data
-    slice_idx = data.shape[ORIENTATIONS.index(orientation)] // 2
+    cut_coords = tuple(size // 2 for size in data.shape)
 
-    ax = plot_motion_overlay(rel_diff, data, mask, orientation, slice_idx)
+    cmap = "coolwarm"
+    transparency = 0.4
 
-    _, overlay = ax.get_images()
-    vmin, vmax = overlay.get_clim()
-    assert vmin == -vmax
+    display = plot_motion_overlay(
+        rel_diff,
+        data,
+        mask,
+        affine=np.eye(4),
+        cut_coords=cut_coords,
+        smooth=False,
+        transparency=transparency,
+        cmap=cmap,
+    )
+
+    assert set(display.axes) == {"x", "y", "z"}
+    np.testing.assert_allclose(display.cut_coords, cut_coords)
+
+    expected_vmax = np.max(np.abs(np.where(mask, rel_diff, 0)))
+    for cut in display.axes.values():
+        overlay = cut.ax.get_images()[-1]
+        np.testing.assert_allclose(overlay.get_clim(), (-expected_vmax, expected_vmax))
+        assert overlay.get_cmap().name == cmap
+        assert overlay.get_alpha() == transparency
 
     if outdir is not None:
-        ax.figure.savefig(outdir / f"motion_overlay_{orientation}.svg", bbox_inches="tight")
+        display.savefig(outdir / "motion_overlay.svg")
+    display.close()
 
 
 def test_motion_summary_composite(request, motion_data, outdir):
@@ -93,34 +110,26 @@ def test_motion_summary_composite(request, motion_data, outdir):
     data, mask, rel_diff = motion_data
     motion_params = rng.standard_normal((50, 6)).cumsum(axis=0) * 0.1
 
-    fig, axes = plt.subplot_mosaic(
-        [["trans", *ORIENTATIONS], ["rot", *ORIENTATIONS]],
-        figsize=(16, 5),
-        constrained_layout=True,
-    )
-    plot_volumewise_motion(np.arange(50), motion_params, ax=[axes["trans"], axes["rot"]])
-    for orientation in ORIENTATIONS:
-        slice_idx = data.shape[ORIENTATIONS.index(orientation)] // 2
-        plot_motion_overlay(
-            rel_diff,
-            data,
-            mask,
-            orientation,
-            slice_idx,
-            smooth=False,
-            colorbar=orientation == ORIENTATIONS[-1],
-            ax=axes[orientation],
-        )
+    fig = plt.figure(figsize=(16, 5), constrained_layout=True)
+    grid = fig.add_gridspec(2, 2, width_ratios=[1, 3])
+    motion_axes = [fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[1, 0])]
+    overlay_ax = fig.add_subplot(grid[:, 1])
 
-    # Unsmoothed axial overlay is the masked input slice, unrotated
-    axial_slice = data.shape[2] // 2
-    np.testing.assert_array_equal(
-        axes["axial"].get_images()[1].get_array().filled(np.nan),
-        np.where(mask, rel_diff, np.nan)[..., axial_slice],
+    plot_volumewise_motion(np.arange(50), motion_params, ax=motion_axes)
+    display = plot_motion_overlay(
+        rel_diff,
+        data,
+        mask,
+        affine=np.eye(4),
+        cut_coords=tuple(size // 2 for size in data.shape),
+        smooth=False,
+        colorbar=True,
+        ax=overlay_ax,
     )
-    assert axes["axial"].get_title() == "Relative Difference Overlay"
-    # A single colorbar is shared by all overlays
-    assert len(fig.axes) == len(axes) + 1
+
+    assert set(display.axes) == {"x", "y", "z"}
+    assert all(len(cut.ax.get_images()) >= 2 for cut in display.axes.values())
 
     if outdir is not None:
         fig.savefig(outdir / "motion_summary.svg", bbox_inches="tight")
+    display.close()
