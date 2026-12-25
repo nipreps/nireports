@@ -43,6 +43,8 @@ from matplotlib.axes import Axes
 from matplotlib.backends.backend_pdf import FigureCanvasPdf as FigureCanvas
 from matplotlib.colors import Normalize
 from matplotlib.gridspec import GridSpec, GridSpecFromSubplotSpec
+from nilearn.plotting import plot_anat
+from scipy.ndimage import gaussian_filter
 
 from nireports.reportlets.utils import compute_common_display_params, render_comparison_frames
 from nireports.tools.ndimage import _get_values_inside_a_mask
@@ -1597,39 +1599,6 @@ def plot_raincloud(
     return ax, gs
 
 
-def _extract_slice(img_data: np.ndarray, orientation: str, slice_idx: int) -> np.ndarray:
-    """Extract slice data from the given volume at the given orientation slice index.
-
-    Parameters
-    ----------
-    img_data : :obj:`~numpy.ndarray`
-        Image data to be sliced.
-    orientation : :obj:`str`
-        Orientation. Can be one of :data:`ORIENTATIONS`.
-    slice_idx : :obj:`int`
-        Slice index.
-
-    Returns
-    -------
-    :obj:`~numpy.ndarray`
-        Image slice.
-    """
-
-    axis = ORIENTATIONS.index(orientation)
-
-    axis_size = img_data.shape[axis]
-
-    if not (0 <= slice_idx < axis_size):
-        raise IndexError(
-            f"Slice index {slice_idx} out of bounds for axis {orientation} with size {axis_size}"
-        )
-
-    slice_obj: list[int | slice] = [slice(None)] * 3
-    slice_obj[axis] = slice_idx
-    slice_2d = img_data[tuple(slice_obj)]
-    return slice_2d if axis == 2 else np.rot90(slice_2d)
-
-
 def plot_volumewise_motion(
     frames: np.ndarray,
     motion_params: np.ndarray,
@@ -1685,13 +1654,16 @@ def plot_motion_overlay(
     rel_diff: np.ndarray,
     img_data: np.ndarray,
     brain_mask: np.ndarray,
-    orientation: str,
-    slice_idx: int,
+    affine: np.ndarray,
+    cut_coords: tuple[float, float, float] | None = None,
     smooth: bool = True,
+    transparency: float = 0.5,
     colorbar: bool = True,
+    cmap: str = "bwr",
+    annotate: bool = True,
     ax: Axes | None = None,
 ) -> Axes:
-    """Plot motion relative difference as an overlay on a given orientation and slice of the imaging data.
+    """Plot motion relative difference as an overlay on the imaging data.
 
     The values of the relative difference can optionally be smoothed using a
     Gaussian filter for a more appealing visual result.
@@ -1704,57 +1676,74 @@ def plot_motion_overlay(
         Imaging data.
     brain_mask : :obj:`~numpy.ndarray`
         Brain mask.
-    orientation : :obj:`str`
-        Orientation. Can be one of :data:`ORIENTATIONS`.
-    slice_idx : :obj:`int`
-        Slice index to plot.
+    affine : numpy.ndarray
+        4-by-4 affine mapping voxel indices to world coordinates.
+    cut_coords : tuple of float, optional
+        World coordinates ``(x, y, z)`` at which to display the orthogonal
+        slices. If None, Nilearn selects the cuts automatically.
     smooth : :obj:`bool`, optional
         ``True`` to smooth the motion relative difference.
+    transparency : float, optional
+        Overlay transparency, between 0 (transparent) and 1 (opaque).
     colorbar : :obj:`bool`, optional
         ``True`` to draw a colorbar. The color scale is symmetric around zero
         and spans the whole masked volume, so it is shared across slices and
         orientations of the same data.
+    cmap : str, optional
+        Matplotlib colormap for the relative difference overlay.
+    annotate : bool, optional
+        Display coordinate and direction annotations on the orthogonal views.
     ax : :obj:`~matplotlib.axes.Axes`, optional
         Figure axis.
 
     Returns
     -------
-    ax : :obj:`~matplotlib.axes.Axes`
-        Figure plot axis.
+    nilearn.plotting.displays.OrthoSlicer
+        Orthogonal display containing the image and overlay.
     """
 
     # Check dimensionality
-    if img_data.shape != rel_diff.shape:
-        raise ValueError(
-            f"Dimension mismatch: imaging data shape {img_data.shape}, overlay shape {rel_diff.shape}"
-        )
+    if img_data.ndim != 3 or img_data.shape != rel_diff.shape:
+        raise ValueError("Imaging data and relative difference must have matching 3D shapes")
+    if brain_mask.shape != img_data.shape:
+        raise ValueError("Brain mask must match the imaging data shape")
 
-    # Smooth the relative difference
-    smoothed_diff = rel_diff
-    if smooth:
-        from scipy.ndimage import gaussian_filter
+    mask = np.asarray(brain_mask, dtype=bool)
+    if not mask.any():
+        raise ValueError("Brain mask must not be empty")
 
-        smoothed_diff = gaussian_filter(rel_diff, sigma=1)
-
-    # Mask the background
-    masked_img_data = np.where(brain_mask, img_data, np.nan)
-    masked_smooth_diff = np.where(brain_mask, smoothed_diff, np.nan)
-
-    masked_img_slice = _extract_slice(masked_img_data, orientation, slice_idx)
-    diff_img_slice = _extract_slice(masked_smooth_diff, orientation, slice_idx)
-
-    # Show overlay on a slice
-    if ax is None:
-        _, ax = plt.subplots(1, 1, figsize=(10, 5), constrained_layout=True)
+    # Optionally smooth before masking, then exclude the background
+    diff = gaussian_filter(rel_diff, sigma=1) if smooth else rel_diff
+    masked_data = np.where(mask, img_data, 0)
+    masked_diff = np.where(mask, diff, 0)
 
     # Center the diverging colormap at zero, scaled over the whole volume
-    vmax = np.nanmax(np.abs(masked_smooth_diff))
+    vmax = max(float(np.max(np.abs(masked_diff))), np.finfo(float).eps)
 
-    ax.imshow(masked_img_slice, cmap="gray")
-    im = ax.imshow(diff_img_slice, cmap="bwr", alpha=0.5, vmin=-vmax, vmax=vmax)
-    if colorbar:
-        ax.figure.colorbar(im, ax=ax, label="Relative Difference (%)")
-    ax.set_title(f"{'Smoothed ' if smooth else ''}Relative Difference Overlay")
-    ax.axis("off")
+    display = plot_anat(
+        nb.Nifti1Image(masked_data, affine),
+        display_mode="ortho",
+        cut_coords=cut_coords,
+        annotate=annotate,
+        axes=ax,
+        colorbar=False,
+        title=f"{'Smoothed ' if smooth else ''}Relative Difference Overlay",
+    )
 
-    return ax
+    image_counts = {key: len(cut.ax.get_images()) for key, cut in display.axes.items()}
+
+    display.add_overlay(
+        nb.Nifti1Image(masked_diff, affine),
+        cmap=cmap,
+        vmin=-vmax,
+        vmax=vmax,
+        threshold=np.finfo(float).eps,
+        colorbar=colorbar,
+    )
+
+    # Workaround for nilearn < 0.12,0, as it does not support the transparency parameter
+    for key, cut in display.axes.items():
+        for image in cut.ax.get_images()[image_counts[key] :]:
+            image.set_alpha(transparency)
+
+    return display
