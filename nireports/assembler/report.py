@@ -319,7 +319,7 @@ class Report:
         )
 
         if not self.template_path.is_absolute():
-            self.template_path = bootstrap_file / self.template_file
+            self.template_path = bootstrap_file.parent / self.template_path
 
         assert self.template_path.exists()
 
