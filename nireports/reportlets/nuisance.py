@@ -719,11 +719,10 @@ def plot_carpet(
     n_trs = data.shape[-1]
 
     # Calculate time decimation factor
-    t_step = max(n_trs // size[1], 1)
+    t_step = max(math.ceil(n_trs / size[1]), 1)
     # Skip over dropped TRs if this doesn't reduce the number of time points
     t_start = min(t_step - 1, drop_trs)
-    t_stop = size[1] * t_step + t_start
-    data = data[:, t_start:t_stop:t_step]
+    data = data[:, t_start::t_step]
 
     # Place each (decimated) column at its original time-point index, with every sample
     # spanning [i - 0.5, i + 0.5], so the carpet lines up with the confound plots

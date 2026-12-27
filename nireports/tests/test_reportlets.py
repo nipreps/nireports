@@ -147,6 +147,18 @@ def test_carpetplot(request, tr, sorting, outdir):
     )
 
 
+@pytest.mark.parametrize("n_trs", [1200, 1500, 2586])
+def test_carpetplot_keeps_end_of_run(n_trs):
+    """The last plotted time point is less than one decimation step from the end of the run."""
+    data = np.tile(np.arange(n_trs, dtype=float), (5, 1))
+    plot_carpet(data, detrend=False, sort_rows=None)
+
+    image = next(ax for ax in plt.gcf().axes if ax.images).images[0]
+    plotted = image.get_array()[0]
+    plt.close("all")
+    assert n_trs - 1 - plotted[-1] < plotted[1] - plotted[0]
+
+
 @pytest.mark.parametrize(
     "input_files",
     [
