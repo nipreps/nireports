@@ -348,6 +348,25 @@ def _compose_motion_svg(
     return "\n".join(svg_parts)
 
 
+def save_plot(figure, out_file, close=False):
+    """Save a Matplotlib figure to a file, optionally closing it afterward.
+
+    Parameters
+    ----------
+    figure : :obj:`~matplotlib.figure.Figure`
+        Figure to save.
+    out_file : :obj:`str` or :obj:`~pathlib.Path`
+        Output path. Its extension determines the file format.
+    close : :obj:`bool`, optional
+        Close the figure after saving, including if saving fails.
+    """
+    try:
+        figure.savefig(out_file)
+    finally:
+        if close:
+            plt.close(figure)
+
+
 def plot_motion_correction_confounds_cine(
     uncorr_img: nb.spatialimages.SpatialImage,
     corr_img: nb.spatialimages.SpatialImage,
