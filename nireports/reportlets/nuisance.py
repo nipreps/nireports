@@ -1276,7 +1276,14 @@ def confounds_correlation_plot(
 
     mask = np.zeros_like(corr, dtype=bool)
     mask[np.triu_indices_from(mask)] = True
-    sns.heatmap(corr, linewidths=0.5, cmap="coolwarm", center=0, square=True, ax=ax0)
+    sns.heatmap(
+        corr,
+        linewidths=0.5,
+        cmap="coolwarm",
+        norm=mpl.colors.CenteredNorm(vcenter=0),
+        square=True,
+        ax=ax0,
+    )
     ax0.tick_params(axis="both", which="both", width=0)
 
     for label in ax0.xaxis.get_majorticklabels():
@@ -1525,7 +1532,8 @@ def plot_raincloud(
         showfliers=True,
         whiskerprops={"linewidth": 2, "zorder": 10},
         saturation=1,
-        orient=orient,
+        vert=None,
+        orientation="vertical" if orient == "v" else "horizontal",
         ax=ax,
     )
 

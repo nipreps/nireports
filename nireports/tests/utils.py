@@ -41,7 +41,19 @@ def _generate_raincloud_random_data(
 
 
 def _write_image(path: Path, shape):
-    data = np.linspace(0, 1, int(np.prod(shape)), dtype=float).reshape(shape)
+    data = np.zeros(shape, dtype=float)
+    # Keep a zero-valued background and a central foreground with spatial
+    # intensity variation; scale each frame so 4D images vary over time.
+    region = tuple(slice(n // 5, 4 * n // 5) for n in shape[:3])
+    spatial_shape = data[region].shape[:3]
+    foreground = np.linspace(1.0, 2.0, int(np.prod(spatial_shape))).reshape(spatial_shape)
+
+    if len(shape) == 4:
+        frame_scales = np.linspace(0.8, 1.2, shape[3])
+        data[region] = foreground[..., np.newaxis] * frame_scales
+    else:
+        data[region] = foreground
+
     img = nb.Nifti1Image(data, np.eye(4))
     img.to_filename(path)
     return path

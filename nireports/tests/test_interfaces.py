@@ -145,8 +145,8 @@ def test_FMRISummary(request, test_data_package, tmp_path, outdir):
 
 
 def test_motion_plot_builds_svg(tmp_path, monkeypatch):
-    uncorr_path = _write_image(tmp_path / "uncorr.nii.gz", (4, 4, 4, 2))
-    corr_path = _write_image(tmp_path / "corr.nii.gz", (4, 4, 4, 2))
+    uncorr_path = _write_image(tmp_path / "uncorr.nii.gz", (20, 20, 20, 2))
+    corr_path = _write_image(tmp_path / "corr.nii.gz", (20, 20, 20, 2))
 
     call_count = {"count": 0}
     plot_calls = []
@@ -199,8 +199,8 @@ def test_motion_plot_builds_svg(tmp_path, monkeypatch):
 
 
 def test_build_animation_includes_fd_plot(tmp_path, monkeypatch):
-    uncorr_path = _write_image(tmp_path / "uncorr.nii.gz", (4, 4, 4, 3))
-    corr_path = _write_image(tmp_path / "corr.nii.gz", (4, 4, 4, 3))
+    uncorr_path = _write_image(tmp_path / "uncorr.nii.gz", (20, 20, 20, 3))
+    corr_path = _write_image(tmp_path / "corr.nii.gz", (20, 20, 20, 3))
     fd_path = tmp_path / "fd.tsv"
     fd_path.write_text("FD\n0\n0\n")
 

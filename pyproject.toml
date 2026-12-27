@@ -164,7 +164,7 @@ log_level = "INFO"
 strict = true
 norecursedirs = [".git"]
 addopts = [
-  "-svx",
+  "-sv",
   "-ra",
   "--doctest-modules",
   # Config pytest-cov
@@ -262,6 +262,7 @@ commands = [
         "--durations-min=1.0",
         "--cov-report",
         "term-missing",
+        { replace = "if", condition = "not factor.min and not factor.pre", then = ["-W", "error"], else = [], extend = true },
         { replace = "posargs", default = ["-n", "auto"], extend = true },
     ],
 ]

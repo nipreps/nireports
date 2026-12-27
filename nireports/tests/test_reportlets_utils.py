@@ -53,7 +53,7 @@ def test_largest_connected_component_selects_largest():
 
 def test_compute_crop_slices_returns_none_without_positive(tmp_path, monkeypatch):
     img_path = tmp_path / "zeros.nii.gz"
-    img = nb.Nifti1Image(np.zeros((4, 4, 4), dtype=float), np.eye(4))
+    img = nb.Nifti1Image(np.zeros((20, 20, 20), dtype=float), np.eye(4))
     img.to_filename(img_path)
 
     def raise_error(_img):
@@ -99,7 +99,7 @@ def test_merge_crop_slices_uses_union():
 
 
 def test_compute_display_params_handles_single_frame(tmp_path):
-    img_path = _write_image(tmp_path / "single.nii.gz", (5, 5, 5))
+    img_path = _write_image(tmp_path / "single.nii.gz", (20, 20, 20))
     img = load_api(img_path, nb.spatialimages.SpatialImage)
     mid_img, cut_coords, vmin, vmax, _ = compute_display_params(img)
 
@@ -149,8 +149,8 @@ def test_compute_common_display_params_calls_helpers(monkeypatch):
 def test_render_comparison_frames(monkeypatch):
     n_frames = 2
     affine = np.eye(4)
-    uncorr_img = nb.Nifti1Image(np.zeros((4, 4, 4, n_frames)), affine)
-    corr_img = nb.Nifti1Image(np.zeros((4, 4, 4, n_frames)), affine)
+    uncorr_img = nb.Nifti1Image(np.zeros((20, 20, 20, n_frames)), affine)
+    corr_img = nb.Nifti1Image(np.zeros((20, 20, 20, n_frames)), affine)
 
     # Capture calls to ensure plotting invoked per frame and side
     plot_calls = []
