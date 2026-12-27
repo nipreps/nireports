@@ -38,6 +38,7 @@ from nireports.interfaces.nuisance import (
     MotionCorrectionConfoundsPlot,
     RaincloudPlot,
 )
+from nireports.reportlets.nuisance import plot_raincloud
 from nireports.tests.utils import _generate_raincloud_random_data, _write_image
 
 
@@ -104,6 +105,41 @@ def test_RaincloudPlot(orient, density, tmp_path):
         mark_nans=mark_nans,
     )
     _smoke_test_report(rc_rpt, f"raincloud_orient-{orient}_density-{density}.svg")
+
+
+def test_RaincloudPlot_forwards_options(tmp_path, monkeypatch):
+    """Check that every option of the interface reaches the plotting function."""
+    options = {
+        "upper_limit_value": 1.0,
+        "upper_limit_color": "red",
+        "lower_limit_value": 0.0,
+        "lower_limit_color": "blue",
+        "limit_offset": 0.5,
+        "mark_nans": True,
+        "nans_value": 2.0,
+        "nans_color": "green",
+    }
+    data_file = tmp_path / "data.tsv"
+    _generate_raincloud_random_data(
+        [(0.3, 8.0), (-0.2, 0.6)],
+        50,
+        "value",
+        "group",
+        ["group1", "group2"],
+        data_file,
+        group_nans=[5, 0],
+    )
+
+    received = {}
+
+    def _plot_raincloud(**kwargs):
+        received.update(kwargs)
+        return plot_raincloud(**kwargs)
+
+    monkeypatch.setattr("nireports.interfaces.nuisance.plot_raincloud", _plot_raincloud)
+    rc_rpt = RaincloudPlot(data_file=data_file, group_name="group", feature="value", **options)
+    _smoke_test_report(rc_rpt, "raincloud_options.svg")
+    assert {name: received.get(name) for name in options} == options
 
 
 def test_FMRISummary(request, test_data_package, tmp_path, outdir):
