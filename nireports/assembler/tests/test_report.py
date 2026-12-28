@@ -359,3 +359,15 @@ def test_generate_reports(tmp_path, subject_list, out_htmls):
 
     for out_html in out_htmls:
         assert Path.is_file(tmp_path / "nireports" / out_html)
+
+
+def test_relative_template_path(tmp_path):
+    """Check that a relative template path is resolved from the bootstrap file's folder."""
+    (tmp_path / "custom.tpl").write_text("custom template")
+    bootstrap_file = tmp_path / "bootstrap.yml"
+    bootstrap_file.write_text("template_path: custom.tpl\nsections: []\n")
+
+    report = Report(tmp_path, "fakeuuid", bootstrap_file=bootstrap_file)
+    assert report.template_path == tmp_path / "custom.tpl"
+    report.generate_report()
+    assert report.out_filename.read_text() == "custom template"
