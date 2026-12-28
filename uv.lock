@@ -1485,7 +1485,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.6" },
     { name = "scipy", specifier = ">=1.15" },
     { name = "seaborn", specifier = ">=0.13" },
-    { name = "templateflow", specifier = ">=23.1" },
+    { name = "templateflow", specifier = ">=26.0.0rc4" },
 ]
 provides-extras = ["nitransforms", "notebook"]
 
@@ -1734,7 +1734,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -2521,7 +2521,7 @@ wheels = [
 
 [[package]]
 name = "templateflow"
-version = "25.1.2"
+version = "26.0.0rc4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "acres" },
@@ -2530,9 +2530,9 @@ dependencies = [
     { name = "requests" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/05/ab/0f4aaabe5b9d98ed90f8b43d0b0f52b49ad8bd35415171d9d56b21bbe08d/templateflow-25.1.2.tar.gz", hash = "sha256:98ca78cd99662d3cdf6019209fbfce7518d514d21c692686bca33c32eb71a17f", size = 2148073, upload-time = "2026-03-11T13:51:19.899Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d8/d4/e0117bc74591ab5c27c2bf7b1bcf8ff58001a35b19965e3d23f4f0dabff6/templateflow-26.0.0rc4.tar.gz", hash = "sha256:8082c137a855900bace2ad6fc662f62e71a1d9b00055e22da6223968d4901ed5", size = 3722774, upload-time = "2026-12-15T15:32:28.32Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a3/5a/ba959887b5343db82ee7f98b36f6f7b7bcdd6c91d52405b7e05ce1f41fd1/templateflow-25.1.2-py3-none-any.whl", hash = "sha256:aa59d8937addf28db3b079c2968e357637f76aa3a0eb8f61ff20b622a076f8b8", size = 708494, upload-time = "2026-03-11T13:51:18.208Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/a8/40c618c549541ed7982bce52f1bae2f6232d4e36f7792df2d3b9541401e8/templateflow-26.0.0rc4-py3-none-any.whl", hash = "sha256:bba619885cf7f2c2206618d1c0e38733ab42c303b852b3ce97a7dbc86ce37adf", size = 2264399, upload-time = "2026-12-15T15:32:27.031Z" },
 ]
 
 [[package]]
