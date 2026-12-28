@@ -312,14 +312,11 @@ class Report:
             self.out_filename = Path(out_dir) / self.out_filename
 
         # Path to the Jinja2 template
-        self.template_path = (
+        self.template_path = bootstrap_file.parent / (
             Path(settings["template_path"])
             if "template_path" in settings
-            else data.load("report.tpl").absolute()
+            else data.load("report.tpl")
         )
-
-        if not self.template_path.is_absolute():
-            self.template_path = bootstrap_file.parent / self.template_path
 
         assert self.template_path.exists()
 
