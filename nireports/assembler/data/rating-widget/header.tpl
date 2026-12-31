@@ -57,20 +57,42 @@ $(window).on('load',function(){
 .slider {
   -webkit-appearance: none;  /* Override default CSS styles */
   appearance: none;
-  margin-bottom: 8px;
+  margin-bottom: 16px; /* Keep the focus outline clear of the option labels. */
+  scroll-margin-block: 16px;
   margin-left: 10%;
   width: 80%;
+  min-width: 32px; /* Keep the 25px thumb on the track in narrow panels. */
   height: 5px; /* Specified height */
-  background: #d3d3d3; /* Grey background */
-  outline: none; /* Remove outline */
-  opacity: 0.7; /* Set transparency (for mouse-over effects on hover) */
-  -webkit-transition: .2s; /* 0.2 seconds transition on hover */
-  transition: opacity .2s;
+  color: #052c65;
+  background: #818990;
+  transition: background-color .2s;
 }
 
-/* Mouse-over effects */
 .slider:hover {
-  opacity: 1; /* Fully shown on mouse-over */
+  background: #77818a;
+}
+
+.slider:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 12px;
+}
+
+@media (forced-colors: active) {
+  .slider, .slider:hover {
+    /* Use the system foreground for both shapes so the track stays visible. */
+    forced-color-adjust: none;
+    color: CanvasText;
+    background: CanvasText;
+  }
+}
+
+/* Draw the triangle without clipping the 25px drag target. Fall back to a solid thumb. */
+@supports (background: conic-gradient(black, white)) {
+  .slider {
+    --slider-thumb: conic-gradient(
+      from -31deg at bottom, transparent, currentColor 2deg 60deg, transparent 62deg
+    ) 0 3px / 24px 21px no-repeat;
+  }
 }
 
 .slider::-webkit-slider-thumb {
@@ -79,7 +101,7 @@ $(window).on('load',function(){
   width: 25px;
   height: 25px;
   border: 0;
-  background: url('https://raw.githubusercontent.com/nipreps/nireports/main/assets/slider-handle.png');
+  background: var(--slider-thumb, currentColor);
   cursor: pointer;
   z-index: 2000 !important;
 }
@@ -88,7 +110,7 @@ $(window).on('load',function(){
   width: 25px;
   height: 25px;
   border: 0;
-  background: url('https://raw.githubusercontent.com/nipreps/nireports/main/assets/slider-handle.png');
+  background: var(--slider-thumb, currentColor);
   cursor: pointer;
   z-index: 2000 !important;
 }
